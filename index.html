@@ -1,633 +1,459 @@
-<!DOCTYPE html>
-<html lang="hu" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GRAVINA Kft. | Precizitás, szakértelem, megbízhatóság</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+/* ==========================================================================
+   GRAVINA Kft. - Design System & Base Styles
+   ========================================================================== */
 
-    <!-- Tailwind Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Montserrat', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#0f172a',    // Navy
-                            light: '#1e293b',   // Slate
-                            accent: '#f97316',  // Orange
-                            accentHover: '#ea580c',
-                            blue: '#0284c7',    // Water/Cooling
-                            gray: '#f8fafc'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+:root {
+  /* Színpaletta */
+  --color-primary: #0f172a;       /* Mélykék - megbízhatóság, technológia */
+  --color-primary-light: #1e293b;
+  --color-secondary: #1d4ed8;     /* Ipari kék */
+  --color-accent-heat: #ea580c;   /* Narancs - fűtés */
+  --color-accent-cool: #06b6d4;   /* Jégkék - klíma/hűtés */
+  --color-text: #334155;          /* Sötétszürke szöveg */
+  --color-text-light: #64748b;    /* Világosszürke másodlagos szöveg */
+  --color-bg: #f8fafc;            /* Törtfehér háttér */
+  --color-white: #ffffff;
+  --color-border: #e2e8f0;
 
-    <style>
-        /* Custom Utilities */
-        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
-        
-        /* Smooth Fade In Animation */
-        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
-        .delay-100 { animation-delay: 100ms; }
-        .delay-200 { animation-delay: 200ms; }
-        .delay-300 { animation-delay: 300ms; }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+  /* Tipográfia (Reszponzív Clamp használatával) */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --text-xs: clamp(0.75rem, 0.7vw + 0.5rem, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8vw + 0.5rem, 1rem);
+  --text-base: clamp(1rem, 1vw + 0.5rem, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.2vw + 0.5rem, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.5vw + 0.5rem, 1.5rem);
+  --text-2xl: clamp(1.5rem, 2vw + 1rem, 2rem);
+  --text-3xl: clamp(2rem, 3vw + 1rem, 3rem);
+  --text-4xl: clamp(2.5rem, 4vw + 1rem, 4.5rem);
 
-        /* Hide scrollbar for brand-stripe but keep functionality */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
-</head>
-<body class="bg-white text-slate-700 antialiased selection:bg-brand-accent selection:text-white">
+  /* Elrendezés */
+  --container-width: 1200px;
+  --spacing-sm: clamp(1rem, 2vw, 1.5rem);
+  --spacing-md: clamp(2rem, 4vw, 3rem);
+  --spacing-lg: clamp(4rem, 8vw, 6rem);
+  
+  /* Egyéb */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --transition: all 0.3s ease;
+}
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-brand-dark/95 backdrop-blur-sm border-b border-white/10 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo Area -->
-                <div class="flex-shrink-0 flex items-center">
-                    <a href="#" class="flex items-center gap-2">
-                        <!-- Placeholder for Logo -->
-                        <div class="w-10 h-10 bg-brand-accent rounded flex items-center justify-center text-white font-bold text-xl">
-                            G
-                        </div>
-                        <div class="flex flex-col">
-                            <span class="font-heading font-bold text-white text-xl tracking-tight leading-none">GRAVINA Kft.</span>
-                            <span class="text-brand-accent text-xs font-semibold uppercase tracking-wider">Épületgépészet</span>
-                        </div>
-                    </a>
-                </div>
+/* ==========================================================================
+   Reset & Alapok
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#rolunk" class="text-slate-300 hover:text-white transition-colors text-sm font-medium">Bemutatkozás</a>
-                    <a href="#szolgaltatasok" class="text-slate-300 hover:text-white transition-colors text-sm font-medium">Szolgáltatások</a>
-                    <a href="#aktualitasok" class="text-slate-300 hover:text-white transition-colors text-sm font-medium">Aktualitások</a>
-                    <a href="#akciok" class="text-brand-accent hover:text-brand-accentHover font-bold transition-colors text-sm flex items-center gap-1">
-                        <i class="fa-solid fa-fire"></i> Akciók
-                    </a>
-                    <a href="#kapcsolat" class="bg-brand-accent hover:bg-brand-accentHover text-white px-5 py-2.5 rounded-md font-semibold transition-colors text-sm">
-                        Ajánlatkérés
-                    </a>
-                </div>
+html {
+  scroll-behavior: smooth;
+}
 
-                <!-- Mobile menu button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none p-2">
-                        <i class="fa-solid fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
+body {
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  overflow-x: hidden; /* Kritikus: megakadályozza a horizontális görgetést */
+  -webkit-font-smoothing: antialiased;
+}
 
-        <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-light border-t border-white/10">
-            <div class="px-4 pt-2 pb-6 space-y-1">
-                <a href="#rolunk" class="mobile-link block px-3 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-md">Bemutatkozás</a>
-                <a href="#szolgaltatasok" class="mobile-link block px-3 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-md">Szolgáltatások</a>
-                <a href="#aktualitasok" class="mobile-link block px-3 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-md">Aktualitások</a>
-                <a href="#akciok" class="mobile-link block px-3 py-3 text-base font-bold text-brand-accent hover:bg-white/5 rounded-md">Akciók</a>
-                <a href="#kapcsolat" class="mobile-link block mt-4 text-center bg-brand-accent text-white px-3 py-3 rounded-md font-semibold">Ajánlatkérés</a>
-            </div>
-        </div>
-    </nav>
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
 
-    <!-- Hero Section -->
-    <section class="relative pt-20 pb-32 flex items-center min-h-[90vh] bg-brand-dark overflow-hidden">
-        <!-- Background Overlay / Image Placeholder -->
-        <div class="absolute inset-0 z-0">
-            <!-- Eredeti kép helye: Ide jöhet egy jó minőségű ipari gépészeti kép -->
-            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-transparent"></div>
-        </div>
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div class="max-w-3xl fade-in">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-sm font-medium mb-6">
-                    <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
-                    Bosch & Westen Márkaszerviz
-                </div>
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-6">
-                    Precizitás, szakértelem, megbízhatóság.
-                </h1>
-                <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl">
-                    Válassza a GRAVINA Kft.-t, az épületgépészet szakértőjét! Komplex rendszerek kulcsrakész megvalósítása több mint 20 év tapasztalatával, Miskolcon és környékén.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#kapcsolat" class="bg-brand-accent hover:bg-brand-accentHover text-white text-center px-8 py-4 rounded-md font-bold text-lg transition-all shadow-lg shadow-brand-accent/30 flex items-center justify-center gap-2">
-                        Díjmentes ajánlatkérés <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                    <a href="#szolgaltatasok" class="bg-white/10 hover:bg-white/20 text-white text-center px-8 py-4 rounded-md font-semibold text-lg backdrop-blur-sm border border-white/10 transition-all">
-                        Szolgáltatásaink
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+ul {
+  list-style: none;
+}
 
-    <!-- Brands Strip -->
-    <div class="bg-brand-light py-6 border-b border-brand-dark">
-        <div class="max-w-7xl mx-auto px-4 overflow-hidden">
-            <p class="text-center text-slate-400 text-sm font-semibold uppercase tracking-wider mb-4">Márkáink és Partnereink</p>
-            <div class="flex flex-wrap justify-center items-center gap-6 md:gap-12 opacity-70 grayscale">
-                <!-- Eredeti márkák felsorolása szövegesen / ikonikusan -->
-                <span class="text-white font-heading font-bold text-lg md:text-xl">BOSCH</span>
-                <span class="text-white font-heading font-bold text-lg md:text-xl">Midea</span>
-                <span class="text-white font-heading font-bold text-lg md:text-xl">Westen</span>
-                <span class="text-white font-heading font-bold text-lg md:text-xl">Beretta</span>
-                <span class="text-white font-heading font-bold text-lg md:text-xl">brilon</span>
-                <span class="text-white font-heading font-bold text-lg md:text-xl">Geberit</span>
-                <span class="text-white font-heading font-bold text-lg md:text-xl">kekelit</span>
-                <span class="text-white font-heading font-bold text-lg md:text-xl">Uponor</span>
-                <span class="text-white font-heading font-bold text-lg md:text-xl">Pipelife</span>
-                <span class="text-white font-heading font-bold text-lg md:text-xl">BWT</span>
-            </div>
-        </div>
-    </div>
+/* ==========================================================================
+   Tipográfia hierarchia
+   ========================================================================== */
+h1, h2, h3, h4 {
+  color: var(--color-primary);
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+}
 
-    <!-- Rólunk / Bemutatkozás -->
-    <section id="rolunk" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                <div class="relative">
-                    <div class="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl relative z-10 bg-slate-200">
-                        <!-- Placeholder for team/van image -->
-                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541889028647-52642593b482?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center"></div>
-                    </div>
-                    <!-- Decor element -->
-                    <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-brand-gray rounded-lg z-0 border border-slate-200"></div>
-                    
-                    <div class="absolute -bottom-8 right-8 bg-brand-dark p-6 rounded-lg shadow-xl z-20 border-l-4 border-brand-accent">
-                        <div class="text-4xl font-heading font-bold text-white mb-1">2003</div>
-                        <div class="text-slate-300 text-sm font-medium">Óta a szakmában</div>
-                    </div>
-                </div>
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
 
-                <div>
-                    <h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-2">Bemutatkozás</h2>
-                    <h3 class="text-3xl md:text-4xl font-heading font-bold text-brand-dark mb-6">100%-ban magyar magántulajdonú vállalkozás</h3>
-                    <p class="text-slate-600 mb-6 leading-relaxed text-lg">
-                        A Gravina Gépészeti Szerelő Kft. 2003 márciusában alakult. Fő tevékenységünk az épületgépészeti generál- és akár részkivitelezés, komplex rendszerek kulcsrakész megvalósításától a részfeladatok elvégzéséig.
-                    </p>
-                    <ul class="space-y-4 mb-8">
-                        <li class="flex items-start">
-                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center mt-1 mr-3">
-                                <i class="fa-solid fa-check text-xs"></i>
-                            </span>
-                            <span class="text-slate-700">A projekteket <strong>saját létszámmal</strong>, saját gépparkkal valósítjuk meg.</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center mt-1 mr-3">
-                                <i class="fa-solid fa-check text-xs"></i>
-                            </span>
-                            <span class="text-slate-700">Magas színvonalú szerszámkészlettel és minőségi anyaghasználattal dolgozunk.</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center mt-1 mr-3">
-                                <i class="fa-solid fa-check text-xs"></i>
-                            </span>
-                            <span class="text-slate-700">Ipari létesítmények, lakóépületek, társasházak és közintézmények számára egyaránt.</span>
-                        </li>
-                    </ul>
-                    <a href="#kapcsolat" class="inline-flex items-center font-bold text-brand-dark hover:text-brand-accent transition-colors">
-                        Konzultáljon velünk díjmentesen <i class="fa-solid fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+p {
+  font-size: var(--text-base);
+  margin-bottom: var(--spacing-sm);
+}
 
-    <!-- Fő Szolgáltatások (Highlights) -->
-    <section id="szolgaltatasok" class="py-20 bg-brand-gray">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-2">Szakértelmünk</h2>
-                <h3 class="text-3xl md:text-4xl font-heading font-bold text-brand-dark mb-4">Komplex Épületgépészeti Rendszerek</h3>
-                <p class="text-slate-600 text-lg">Hatékony és energiatakarékos megoldások a tervezéstől a kivitelezésig és karbantartásig.</p>
-            </div>
+/* ==========================================================================
+   Komponensek
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-sm);
+}
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Víz -->
-                <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-shadow border border-slate-100 group">
-                    <div class="w-14 h-14 bg-blue-50 text-brand-blue rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-faucet-drip"></i>
-                    </div>
-                    <h4 class="text-xl font-heading font-bold text-brand-dark mb-3">Víz- és szennyvízhálózat</h4>
-                    <p class="text-slate-600 text-sm mb-4 border-b border-slate-100 pb-4">
-                        <strong class="text-brand-dark">Víztisztító:</strong> „Palack nélkül is tiszta víz minden nap!”<br>
-                        <strong class="text-brand-dark mt-2 block">Vízlágyító:</strong> „Kemény víz helyett selymesen lágy egész otthonában!” Kevesebb vízkő, hosszabb élettartamú gépek, spórolás.
-                    </p>
-                </div>
+/* Gombok */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-size: var(--text-base);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  text-align: center;
+}
 
-                <!-- Gáz és Fűtés -->
-                <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-shadow border border-slate-100 group">
-                    <div class="w-14 h-14 bg-orange-50 text-brand-accent rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-fire-flame-curved"></i>
-                    </div>
-                    <h4 class="text-xl font-heading font-bold text-brand-dark mb-3">Gáz-, fűtési- és hűtési rendszerek</h4>
-                    <p class="text-slate-600 text-sm mb-4 border-b border-slate-100 pb-4">
-                        <strong class="text-brand-dark">Gázkazáncsere:</strong> Egyszerűsített eljárásban, rövid határidővel, rendszermosással, kéménybéleléssel.<br>
-                        <strong class="text-brand-dark mt-2 block">Hőszivattyú:</strong> Új rendszer kiépítése vagy meglévőbe történő illesztés. Megújuló energiák, napkollektor.
-                    </p>
-                </div>
+.btn-primary {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+}
 
-                <!-- Légtechnika -->
-                <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-shadow border border-slate-100 group">
-                    <div class="w-14 h-14 bg-slate-50 text-slate-600 rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-wind"></i>
-                    </div>
-                    <h4 class="text-xl font-heading font-bold text-brand-dark mb-3">Légtechnikai rendszerek</h4>
-                    <p class="text-slate-600 text-sm mb-4 border-b border-slate-100 pb-4">
-                        <strong class="text-brand-dark">Hővisszanyerős szellőztető:</strong> Folyamatosan cseréli a magas CO₂ tartalmú levegőt friss, szűrt levegőre, ablaknyitás és energiaveszteség nélkül. Csökkenti a fűtési költségeket!
-                    </p>
-                </div>
-            </div>
+.btn-primary:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
 
-            <!-- Részletes Szolgáltatások Accordion / Tabs -->
-            <div class="mt-16 bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
-                <div class="p-6 md:p-8 bg-brand-dark text-white">
-                    <h3 class="text-2xl font-heading font-bold">Részletes kivitelezési területek</h3>
-                    <p class="text-slate-300 mt-2 text-sm">Válassza ki a kategóriát a részletes tevékenységi listák megtekintéséhez.</p>
-                </div>
-                
-                <div class="flex flex-col md:flex-row">
-                    <!-- Tab gombok -->
-                    <div class="w-full md:w-1/3 bg-slate-50 border-r border-slate-200 p-4 space-y-2" id="tab-buttons">
-                        <button onclick="switchTab('tab-tarsashaz')" class="tab-btn w-full text-left px-4 py-3 rounded-md font-semibold text-sm transition-colors bg-white border border-slate-200 text-brand-dark shadow-sm" data-target="tab-tarsashaz">Panel / Tégla Társasházak</button>
-                        <button onclick="switchTab('tab-csaladi')" class="tab-btn w-full text-left px-4 py-3 rounded-md font-medium text-sm transition-colors text-slate-600 hover:bg-white hover:text-brand-dark" data-target="tab-csaladi">Családi Házak</button>
-                        <button onclick="switchTab('tab-egyeb')" class="tab-btn w-full text-left px-4 py-3 rounded-md font-medium text-sm transition-colors text-slate-600 hover:bg-white hover:text-brand-dark" data-target="tab-egyeb">Egyéb Kivitelezés & Karbantartás</button>
-                    </div>
+.btn-heat {
+  background-color: var(--color-accent-heat);
+  color: var(--color-white);
+}
 
-                    <!-- Tab tartalmak -->
-                    <div class="w-full md:w-2/3 p-6 md:p-8">
-                        
-                        <!-- Társasházak Tab -->
-                        <div id="tab-tarsashaz" class="tab-content block">
-                            <h4 class="text-xl font-heading font-bold text-brand-dark mb-4 border-b pb-2">Panel / téglaépítésű társasházak</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm text-slate-700">
-                                <ul class="list-disc pl-5 space-y-2">
-                                    <li>Radiátor csere (szükség esetén fagyasztásos technológiával), áthelyezése.</li>
-                                    <li>Fürdőszobai csőregiszter megszüntetése, kiváltása törölközőszárítós radiátorra.</li>
-                                    <li>Konvektor, fali melegítő csere, javítás.</li>
-                                    <li>Konvektoros lakások átalakítása cirkó kazános központi fűtésre (Konvektor kazán vagy Kondenzációs kombi gázkazán).</li>
-                                    <li>Átfolyós vízmelegítő csere, javítás, átalakítás villanybojlerre.</li>
-                                </ul>
-                                <ul class="list-disc pl-5 space-y-2">
-                                    <li>Teljes fürdőszoba felújítás (víz/szennyvíz csőcsere minőségi anyagokkal, kád kiváltása zuhanykabinra).</li>
-                                    <li>Wc, Wc tartály csere (javítás), csapcsere, mosogató/mosdó csere.</li>
-                                    <li>Páraelszívó csővezetékének bekötése, falfúrással épületen kívülre.</li>
-                                    <li>Gáztűzhely, gázos sütő, mosógépek bekötése.</li>
-                                    <li>Légkondicionálók telepítése.</li>
-                                </ul>
-                            </div>
-                        </div>
+.btn-heat:hover {
+  background-color: #c2410c;
+  transform: translateY(-2px);
+}
 
-                        <!-- Családi Házak Tab -->
-                        <div id="tab-csaladi" class="tab-content hidden">
-                            <h4 class="text-xl font-heading font-bold text-brand-dark mb-4 border-b pb-2">Családi házak</h4>
-                            
-                            <h5 class="font-bold text-slate-800 mb-2 text-sm mt-4">Épülendő házaknál:</h5>
-                            <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 mb-4">
-                                <li>Teljes víz, gáz, fűtésszerelési munkálatok tervezése, kivitelezése.</li>
-                                <li>Hőszivattyús, hűtési, fűtési rendszerek telepítése.</li>
-                            </ul>
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
 
-                            <h5 class="font-bold text-slate-800 mb-2 text-sm">Meglévő házaknál (épületen belül):</h5>
-                            <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 mb-4 grid grid-cols-1 md:grid-cols-2 gap-x-4">
-                                <li>Radiátor, konvektor, fali melegítő csere, javítás.</li>
-                                <li>Átfolyós vízmelegítő javítás (FÉG, Hévíz) hőcserélő csere, savazás.</li>
-                                <li>Fűtési rendszer korszerűsítése (hőszivattyú, gázkazán), átmosása, karbantartása.</li>
-                                <li>Vegyes tüzelésű kazán beépítése, puffer tárolós automatizált megoldások.</li>
-                                <li>Központi porszívós rendszer kiépítése. Légkondicionálók telepítése.</li>
-                            </ul>
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
 
-                            <h5 class="font-bold text-slate-800 mb-2 text-sm">Meglévő házaknál (épületen kívül):</h5>
-                            <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
-                                <li>Használati víz, szennyvíz, csapadékvíz hálózat kiépítése, tisztítása.</li>
-                                <li>Kúti vizes rendszerek, automata öntözőrendszerek telepítése, karbantartása.</li>
-                            </ul>
-                        </div>
+/* ==========================================================================
+   Header & Navigáció
+   ========================================================================== */
+.header {
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 1rem 0;
+}
 
-                        <!-- Egyéb Tab -->
-                        <div id="tab-egyeb" class="tab-content hidden">
-                            <h4 class="text-xl font-heading font-bold text-brand-dark mb-4 border-b pb-2">Egyéb Kivitelezés, Üzemeltetés & Hibaelhárítás</h4>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div>
-                                    <h5 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-wrench text-brand-accent mr-2"></i>Karbantartás és Felülvizsgálat:</h5>
-                                    <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
-                                        <li>Biztonságtechnikai felülvizsgálat (gázhálózatok, gázkészülékek).</li>
-                                        <li>Hő és füstelvezető rendszerek, tűzoltóvíz források felülvizsgálata.</li>
-                                        <li>Fűtési rendszerek gépi légtelenítése, átmosása.</li>
-                                        <li>Épületgépészeti üzemeltetés (ügyfeleinknek 0-24 órás hibaelhárítás).</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h5 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-bolt text-brand-accent mr-2"></i>Villanyszerelés & Kiegészítő munkák:</h5>
-                                    <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
-                                        <li>Kapcsolók, konnektorok cseréje.</li>
-                                        <li>Régi biztosíték szekrények korszerűsítése.</li>
-                                        <li>Kaputelefonos rendszerek telepítése, cseréje.</li>
-                                        <li>Betonfúrás.</li>
-                                    </ul>
-                                    <div class="mt-4 p-3 bg-red-50 text-red-800 rounded border border-red-100 text-sm font-medium">
-                                        <strong>Gyors hibaelhárítás:</strong> Csőtörés megszüntetés, Duguláselhárítás.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-                    </div>
-                </div>
-            </div>
+.logo {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 
-        </div>
-    </section>
+.logo span {
+  color: var(--color-secondary);
+}
 
-    <!-- Akciók (Highlight Section) -->
-    <section id="akciok" class="py-20 bg-brand-dark text-white relative overflow-hidden">
-        <!-- Decor pattern -->
-        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-12">
-                <span class="inline-block py-1 px-3 rounded-full bg-red-500 text-white font-bold text-sm tracking-widest uppercase mb-4 animate-bounce">Aktuális Akciók</span>
-                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Ne maradjon le kedvezményeinkről!</h2>
-            </div>
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                
-                <!-- Fűtés Akció -->
-                <div class="bg-gradient-to-br from-brand-accent to-orange-700 rounded-2xl p-8 shadow-2xl border border-white/10 relative overflow-hidden">
-                    <i class="fa-solid fa-fire text-8xl absolute -bottom-4 -right-4 text-white/20"></i>
-                    <h3 class="text-2xl font-heading font-bold mb-2">🔥 Készüljön fel a fűtésre!</h3>
-                    <p class="font-medium text-white/90 italic mb-6">„Most még hőség van, de a tél közeleg – készüljön fel időben!”</p>
-                    <div class="space-y-3 text-sm text-white/90 mb-6 relative z-10">
-                        <p><i class="fa-solid fa-check mr-2"></i>Ellenőriztesse fűtési rendszerét, és ha szükséges, mosassa át!</p>
-                        <p><i class="fa-solid fa-check mr-2"></i>Cserélje régi hőleadóit, kazánját korszerű kondenzációs kazánra vagy hőszivattyúra!</p>
-                    </div>
-                    <div class="bg-white/20 backdrop-blur-md rounded-lg p-4 mb-6 border border-white/30 text-sm font-bold text-white relative z-10">
-                        Szeptember 15-ig történő megrendelés esetén egyedi akciós ajánlatokkal várjuk!
-                    </div>
-                    <a href="#kapcsolat" class="inline-block bg-white text-brand-accent font-bold px-6 py-3 rounded hover:bg-slate-100 transition-colors relative z-10">
-                        Megrendelem az ellenőrzést
-                    </a>
-                </div>
+.nav-links a {
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
 
-                <!-- Klíma Akciók -->
-                <div class="bg-brand-light rounded-2xl p-8 shadow-2xl border border-white/10">
-                    <h3 class="text-2xl font-heading font-bold mb-6 text-brand-blue flex items-center gap-2">
-                        <i class="fa-solid fa-snowflake"></i> KLÍMA AKCIÓ!
-                    </h3>
-                    
-                    <div class="space-y-6">
-                        <!-- Hisense -->
-                        <div class="border-b border-white/10 pb-4">
-                            <h4 class="font-bold text-lg mb-2 text-white">Hisense klíma Wings Comfort <span class="text-xs bg-brand-blue/20 text-brand-blue px-2 py-1 rounded ml-2">Fűtésre optimalizált</span></h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm text-slate-300">
-                                <div class="bg-brand-dark/50 p-2 rounded">
-                                    <span class="block text-xs text-slate-500">2,5 kW alapszereléssel</span>
-                                    <span class="font-bold text-white">290.000 Ft</span>
-                                </div>
-                                <div class="bg-brand-dark/50 p-2 rounded">
-                                    <span class="block text-xs text-slate-500">3,5 kW alapszereléssel</span>
-                                    <span class="font-bold text-white">300.000 Ft</span>
-                                </div>
-                                <div class="bg-brand-dark/50 p-2 rounded">
-                                    <span class="block text-xs text-slate-500">5 kW alapszereléssel</span>
-                                    <span class="font-bold text-white">360.000 Ft</span>
-                                </div>
-                            </div>
-                        </div>
+.nav-links a:hover, .nav-links a.active {
+  color: var(--color-secondary);
+}
 
-                        <!-- Bosch/Hisense Climate -->
-                        <div>
-                            <h4 class="font-bold text-lg mb-2 text-white">Bosch / Hisense Climate 4000i <span class="text-xs bg-brand-blue/20 text-brand-blue px-2 py-1 rounded ml-2">Fűtésre optimalizált</span></h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-300">
-                                <div class="bg-brand-dark/50 p-2 rounded">
-                                    <span class="block text-xs text-slate-500">2,6 kW alapszereléssel</span>
-                                    <span class="font-bold text-white">320.000 Ft</span>
-                                </div>
-                                <div class="bg-brand-dark/50 p-2 rounded">
-                                    <span class="block text-xs text-slate-500">3,5 kW alapszereléssel</span>
-                                    <span class="font-bold text-white">330.000 Ft</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--color-primary);
+}
 
-            </div>
-        </div>
-    </section>
+/* ==========================================================================
+   Szekciók & Layout
+   ========================================================================== */
+.section {
+  padding: var(--spacing-lg) 0;
+}
 
-    <!-- Aktualitások / Támogatások -->
-    <section id="aktualitasok" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-2">Állami Támogatások</h2>
-                <h3 class="text-3xl font-heading font-bold text-brand-dark">Tegye gazdaságosabbá otthonát!</h3>
-                <p class="text-slate-600 mt-2">Segítünk a kivitelezésben, hogy Ön maximálisan kihasználhassa az aktuális pályázatokat.</p>
-            </div>
+.section-bg {
+  background-color: var(--color-white);
+}
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Vidéki otthonfelújítás -->
-                <div class="border border-slate-200 rounded-xl p-8 hover:border-brand-accent transition-colors">
-                    <div class="w-12 h-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-house-chimney-window"></i>
-                    </div>
-                    <h4 class="text-xl font-heading font-bold text-brand-dark mb-4">Vidéki otthonfelújítási támogatás (2025)</h4>
-                    <p class="text-sm font-medium text-slate-500 mb-4">Nem csak családosoknak, hanem nyugdíjasoknak is.</p>
-                    
-                    <ul class="space-y-3 text-sm text-slate-700">
-                        <li><strong class="text-brand-dark">Hol érhető el?</strong> Csak 5000 fő alatti településeken.</li>
-                        <li><strong class="text-brand-dark">Kik pályázhatnak?</strong> Családok legalább 1 gyermekkel (vagy 12 hetes magzattal).</li>
-                        <li><strong class="text-brand-dark">Feltétel:</strong> 2021-22-ben nem használták ki a maximális 3 millió Ft keretet.</li>
-                        <li><strong class="text-brand-dark">Mire használható?</strong> Korszerűsítés, felújítás, tetőcsere, sőt akár kerítés/garázs csinosítás is. A ház kora nem számít.</li>
-                    </ul>
-                </div>
+.section-dark {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
 
-                <!-- KEHOP -->
-                <div class="border border-slate-200 rounded-xl p-8 hover:border-brand-accent transition-colors">
-                    <div class="w-12 h-12 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-leaf"></i>
-                    </div>
-                    <h4 class="text-xl font-heading font-bold text-brand-dark mb-4">Otthonfelújítási program (KEHOP)</h4>
-                    <p class="text-sm font-medium text-slate-500 mb-4">Nemcsak kistelepüléseknek.</p>
-                    
-                    <ul class="space-y-3 text-sm text-slate-700">
-                        <li><strong class="text-brand-dark">Hol érhető el?</strong> Bárhol Magyarországon (falu vagy nagyváros).</li>
-                        <li><strong class="text-brand-dark">Kik pályázhatnak?</strong> Gyermek nélküli családok is, de csak 2007. jan. 1. előtt épült házakra.</li>
-                        <li><strong class="text-brand-dark">Feltétel:</strong> Min. 30%-os energetikai hatékonyságjavulást kell elérni.</li>
-                        <li><strong class="text-brand-dark">Támogatható:</strong> Külső hőszigetelés, nyílászáró csere, fűtési és használati melegvíz rendszer korszerűsítése.</li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="mt-8 bg-slate-50 p-6 rounded-lg text-sm text-slate-600 border border-slate-200 text-center max-w-4xl mx-auto">
-                <i class="fa-solid fa-circle-info text-brand-accent mr-2"></i>
-                Mindkét program akár <strong>3 millió forint vissza nem térítendő támogatást</strong> kínál. A feltételek (pl. önerő mértéke) eltérőek, át kell gondolni, melyik illik céljaihoz. Kérje szakértőnk segítségét a megfelelő gépészeti megoldás kiválasztásához!
-            </div>
-        </div>
-    </section>
+.section-dark h2, .section-dark h3, .section-dark p {
+  color: var(--color-white);
+}
 
-    <!-- Kapcsolat & Footer -->
-    <section id="kapcsolat" class="bg-brand-dark text-white border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <!-- Info -->
-                <div>
-                    <h2 class="text-3xl font-heading font-bold mb-6">Kérjen árajánlatot még ma!</h2>
-                    <p class="text-slate-300 mb-8">Amennyiben cégünk felkeltette érdeklődését, vegye fel velünk a kapcsolatot. Az árajánlat készítés és a konzultáció <strong>díjmentes</strong>!</p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex items-center group">
-                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-brand-accent text-xl mr-4 group-hover:bg-brand-accent group-hover:text-white transition-colors">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-slate-400">Hívjon minket</p>
-                                <a href="tel:+36205727260" class="text-xl font-bold hover:text-brand-accent transition-colors">+36 (20) 572-7260</a>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-center group">
-                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-brand-accent text-xl mr-4 group-hover:bg-brand-accent group-hover:text-white transition-colors">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-slate-400">Írjon e-mailt</p>
-                                <a href="mailto:info@gravina.hu" class="text-xl font-bold hover:text-brand-accent transition-colors">info@gravina.hu</a>
-                            </div>
-                        </div>
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+  align-items: center;
+}
 
-                        <div class="flex items-center group">
-                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-brand-accent text-xl mr-4 group-hover:bg-brand-accent group-hover:text-white transition-colors">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-slate-400">Címünk</p>
-                                <p class="text-lg font-medium">3527 Miskolc, Vásártéri utca 7.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+}
 
-                <!-- Form illusztráció / Card -->
-                <div class="bg-brand-light p-8 rounded-xl border border-white/10">
-                    <h3 class="text-xl font-heading font-bold mb-4">Gyors kapcsolatfelvétel</h3>
-                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Ez egy demonstrációs űrlap. Éles környezetben itt küldené el az üzenetet a rendszer.');">
-                        <div>
-                            <label class="block text-sm font-medium text-slate-300 mb-1">Név</label>
-                            <input type="text" class="w-full bg-brand-dark border border-white/20 rounded-md px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors" placeholder="Az Ön neve">
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-medium text-slate-300 mb-1">Telefonszám</label>
-                                <input type="tel" class="w-full bg-brand-dark border border-white/20 rounded-md px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors" placeholder="+36...">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-slate-300 mb-1">E-mail cím</label>
-                                <input type="email" class="w-full bg-brand-dark border border-white/20 rounded-md px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors" placeholder="pelda@email.hu">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-slate-300 mb-1">Üzenet, ajánlatkérés tárgya</label>
-                            <textarea rows="4" class="w-full bg-brand-dark border border-white/20 rounded-md px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors" placeholder="Miben segíthetünk?"></textarea>
-                        </div>
-                        <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-bold py-3 px-4 rounded-md transition-colors mt-2">
-                            Üzenet elküldése
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Copyright Bottom -->
-        <div class="border-t border-white/10 py-6">
-            <div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">
-                <p>GRAVINA Gépészeti Szerelő Kft. Miskolc &copy; 2003 - 2026. Minden jog fenntartva.</p>
-                <p class="mt-1 text-xs opacity-50">Készítette: Invios Vizuális Brand-Modernizáció</p>
-            </div>
-        </div>
-    </section>
+/* ==========================================================================
+   Hero Szekció
+   ========================================================================== */
+.hero {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: var(--color-white);
+  padding: calc(var(--spacing-lg) * 1.5) 0 var(--spacing-lg);
+  position: relative;
+  overflow: hidden;
+}
 
-    <!-- Interactive Scripts -->
-    <script>
-        // Mobile menu toggle
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -50px;
+  right: -50px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6,182,212,0.1) 0%, rgba(0,0,0,0) 70%);
+}
 
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
+.hero h1, .hero p {
+  color: var(--color-white);
+}
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                menu.classList.add('hidden');
-            });
-        });
+.hero-content {
+  max-width: 800px;
+  position: relative;
+  z-index: 2;
+}
 
-        // Navbar blur on scroll
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('navbar');
-            if (window.scrollY > 20) {
-                nav.classList.add('shadow-lg');
-                nav.classList.replace('bg-brand-dark/95', 'bg-brand-dark/100');
-            } else {
-                nav.classList.remove('shadow-lg');
-                nav.classList.replace('bg-brand-dark/100', 'bg-brand-dark/95');
-            }
-        });
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: var(--spacing-md);
+  flex-wrap: wrap;
+}
 
-        // Tab System for Detailed Services
-        function switchTab(tabId) {
-            // Hide all contents
-            document.querySelectorAll('.tab-content').forEach(el => {
-                el.classList.add('hidden');
-                el.classList.remove('block', 'fade-in');
-            });
-            
-            // Reset all buttons style
-            document.querySelectorAll('.tab-btn').forEach(el => {
-                el.classList.remove('bg-white', 'text-brand-dark', 'border-slate-200', 'shadow-sm');
-                el.classList.add('text-slate-600', 'border-transparent');
-            });
+/* ==========================================================================
+   Kártyák & Funkciók
+   ========================================================================== */
+.card {
+  background: var(--color-white);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: var(--transition);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
 
-            // Show selected content
-            const targetContent = document.getElementById(tabId);
-            targetContent.classList.remove('hidden');
-            targetContent.classList.add('block', 'fade-in');
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+  border-color: var(--color-secondary);
+}
 
-            // Highlight selected button
-            const activeBtn = document.querySelector(`button[data-target="${tabId}"]`);
-            activeBtn.classList.remove('text-slate-600', 'border-transparent');
-            activeBtn.classList.add('bg-white', 'text-brand-dark', 'border-slate-200', 'shadow-sm');
-        }
-    </script>
-</body>
-</html>
+.card-icon {
+  font-size: 2.5rem;
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+}
+
+.card-heat .card-icon { color: var(--color-accent-heat); }
+.card-cool .card-icon { color: var(--color-accent-cool); }
+
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: rgba(6, 182, 212, 0.1);
+  color: var(--color-secondary);
+  border-radius: 50px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.price-tag {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin: 1rem 0;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--spacing-lg) 0 2rem;
+}
+
+.footer h3 {
+  color: var(--color-white);
+  font-size: var(--text-lg);
+  margin-bottom: 1.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.footer-contact li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6);
+  font-size: var(--text-sm);
+}
+
+/* ==========================================================================
+   Űrlapok
+   ========================================================================== */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-size: var(--text-base);
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+}
+
+/* ==========================================================================
+   Reszponzivitás (Media Queries)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-white);
+    flex-direction: column;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+    gap: 0;
+  }
+  
+  .nav-links.active {
+    padding: 1rem 0;
+    max-height: 400px;
+  }
+  
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .nav-links a {
+    display: block;
+    padding: 1rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+}
