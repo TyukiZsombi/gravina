@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="hu" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAVINA Kft. | Épületgépészet Enterprise</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#030305',
+                            neon: '#ff1493', // Maximalist pink
+                            blue: '#0033ff', // Enterprise blue
+                            accent: '#ff5500', // Heat/Energy
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities & Maximalist Details */
+        body {
+            background-color: theme('colors.brand.dark');
+            color: white;
+            overflow-x: hidden;
+            cursor: none; /* Hide default cursor for custom one */
+        }
+        
+        ::selection {
+            background-color: theme('colors.brand.neon');
+            color: white;
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.8);
+            color: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .text-outline:hover {
+            -webkit-text-stroke: 2px theme('colors.brand.neon');
+            color: rgba(255, 20, 147, 0.2);
+        }
+
+        /* SVG Filter Target */
+        .shader-text {
+            filter: url(#wavy-text);
+            will-change: filter, transform;
+        }
+
+        /* CSS Dithering Pattern for foreground elements */
+        .dither-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h1v1H0zm2 1h1v1H2zm-1 1h1v1H1zm2 1h1v1H3z' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+
+        /* Infinite Marquee */
+        .marquee-track {
+            display: flex;
+            width: fit-content;
+            animation: marquee 25s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            position: fixed;
+            top: 0; left: 0;
+            width: 20px; height: 20px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: width 0.3s, height 0.3s;
+        }
+        #cursor.hovering {
+            width: 60px; height: 60px;
+        }
+
+        /* Smooth reveal utilities */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Global SVG Filter Definition for Hero Text -->
+    <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
+        <filter id="wavy-text" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise">
+                <animate attributeName="baseFrequency" values="0.01; 0.02; 0.01" dur="8s" repeatCount="indefinite" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" id="text-displacement" />
+        </filter>
+    </svg>
+
+    <!-- Custom Cursor -->
+    <div id="cursor" class="hidden md:block"></div>
+
+    <!-- WebGL Background Canvas -->
+    <canvas id="webgl-bg" class="fixed inset-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/10 bg-brand-dark/50 backdrop-blur-md mix-blend-screen">
+        <div class="max-w-screen-2xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-syne font-black text-2xl tracking-tighter uppercase cursor-pointer hover-target">GRAVINA Kft.</div>
+            <div class="hidden md:flex gap-8 font-space text-sm font-bold uppercase tracking-widest">
+                <a href="#about" class="hover:text-brand-neon transition-colors hover-target">Rólunk</a>
+                <a href="#services" class="hover:text-brand-neon transition-colors hover-target">Szolgáltatások</a>
+                <a href="#promo" class="hover:text-brand-neon transition-colors hover-target">Akció</a>
+                <a href="#contact" class="hover:text-brand-neon transition-colors hover-target">Kapcsolat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center pt-20 px-4 overflow-hidden">
+        <div id="hero-interactive-zone" class="relative z-10 w-full max-w-[100vw] flex flex-col items-center hover-target">
+            <!-- Responsive clamped text, word-break to prevent overflow -->
+            <h1 class="shader-text font-syne font-black text-[clamp(3rem,12vw,15rem)] leading-[0.85] text-center uppercase tracking-tighter break-words hyphens-auto w-full max-w-full">
+                Gravina<br>
+                <span class="text-outline">Gépészet</span>
+            </h1>
+            <p class="mt-8 font-space text-[clamp(1rem,2vw,1.5rem)] text-white/80 font-bold tracking-widest uppercase text-center max-w-2xl reveal">
+                Precizitás. Szakértelem. Megbízhatóság.<br>
+                <span class="text-brand-blue">2003 óta.</span>
+            </p>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 reveal delay-500">
+            <span class="font-space text-xs tracking-[0.2em] uppercase text-white/50">Görgessen lefelé</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-white/50 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="w-full overflow-hidden border-y border-white/20 bg-white/5 backdrop-blur-sm py-4 relative z-10">
+        <div class="marquee-track font-syne font-black text-4xl md:text-6xl uppercase tracking-tighter text-white/50 whitespace-nowrap">
+            <span class="px-8 text-outline">Kiváló Minőség</span> • <span class="px-8">Generálkivitelezés</span> • <span class="px-8 text-outline">100% Magyar Tulajdon</span> • <span class="px-8">Szakértelem</span> • 
+            <span class="px-8 text-outline">Kiváló Minőség</span> • <span class="px-8">Generálkivitelezés</span> • <span class="px-8 text-outline">100% Magyar Tulajdon</span> • <span class="px-8">Szakértelem</span> •
+        </div>
+    </div>
+
+    <!-- SECTION 2: ABOUT -->
+    <section id="about" class="relative z-10 max-w-screen-2xl mx-auto px-6 py-32">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="font-syne font-black text-6xl md:text-8xl leading-none uppercase mb-8">
+                    Több mint<br> <span class="text-brand-blue">20 év</span><br>Tapasztalat
+                </h2>
+                <div class="h-[2px] w-full bg-white/20 mb-8"></div>
+                <p class="font-space text-xl text-white/80 leading-relaxed max-w-lg">
+                    A Gravina Gépészeti Szerelő Kft. 2003 óta a megbízható és precíz épületgépészet szakértője. Saját gépparkkal, magas színvonalú szerszámkészlettel és tapasztalt csapattal valósítjuk meg a legkomplexebb ipari és lakossági projekteket is.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 reveal">
+                <div class="aspect-square border border-white/20 dither-bg flex flex-col items-center justify-center p-6 text-center hover:bg-white hover:text-black transition-colors duration-500 hover-target group">
+                    <span class="font-syne font-black text-5xl md:text-7xl group-hover:text-brand-blue transition-colors">100%</span>
+                    <span class="font-space font-bold uppercase tracking-widest text-sm mt-2">Magyar tulajdon</span>
+                </div>
+                <div class="aspect-square border border-white/20 flex flex-col items-center justify-center p-6 text-center hover:bg-brand-neon transition-colors duration-500 hover-target">
+                    <span class="font-syne font-black text-5xl md:text-7xl">0-24</span>
+                    <span class="font-space font-bold uppercase tracking-widest text-sm mt-2">Karbantartás</span>
+                </div>
+                <div class="aspect-square border border-white/20 flex flex-col items-center justify-center p-6 text-center hover:bg-brand-blue transition-colors duration-500 hover-target col-span-2">
+                    <span class="font-syne font-black text-4xl md:text-5xl">BOSCH & WESTEN</span>
+                    <span class="font-space font-bold uppercase tracking-widest text-sm mt-2">Hivatalos Márkaszerviz</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: SERVICES -->
+    <section id="services" class="relative z-10 border-t border-white/20 bg-brand-dark">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/20">
+            
+            <!-- Service Card 1 -->
+            <div class="group relative overflow-hidden h-[400px] p-8 flex flex-col justify-between hover-target reveal">
+                <div class="absolute inset-0 bg-brand-blue transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-0 dither-bg"></div>
+                <div class="relative z-10 text-white group-hover:text-white transition-colors duration-300">
+                    <div class="w-12 h-12 mb-6 border-2 border-white/30 rounded-full flex items-center justify-center group-hover:border-white transition-colors">01</div>
+                    <h3 class="font-syne font-bold text-3xl uppercase leading-tight mb-4">Gáz, Fűtés & Hűtés</h3>
+                    <p class="font-space text-sm opacity-70 group-hover:opacity-100 transition-opacity">Gázkazáncsere, hőszivattyúk telepítése, korszerű és energiatakarékos kondenzációs rendszerek kulcsrakész kivitelezése.</p>
+                </div>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="group relative overflow-hidden h-[400px] p-8 flex flex-col justify-between hover-target reveal" style="transition-delay: 100ms;">
+                <div class="absolute inset-0 bg-brand-neon transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-0 dither-bg"></div>
+                <div class="relative z-10 text-white group-hover:text-white transition-colors duration-300">
+                    <div class="w-12 h-12 mb-6 border-2 border-white/30 rounded-full flex items-center justify-center group-hover:border-white transition-colors">02</div>
+                    <h3 class="font-syne font-bold text-3xl uppercase leading-tight mb-4">Légtechnika Rendzser</h3>
+                    <p class="font-space text-sm opacity-70 group-hover:opacity-100 transition-opacity">Hővisszanyerős lakás és helyiség szellőztetők. Folyamatos friss levegő jelentős energiamegtakarítás mellett.</p>
+                </div>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="group relative overflow-hidden h-[400px] p-8 flex flex-col justify-between hover-target reveal" style="transition-delay: 200ms;">
+                <div class="absolute inset-0 bg-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-0 dither-bg"></div>
+                <div class="relative z-10 text-white group-hover:text-brand-dark transition-colors duration-300">
+                    <div class="w-12 h-12 mb-6 border-2 border-white/30 rounded-full flex items-center justify-center group-hover:border-brand-dark transition-colors">03</div>
+                    <h3 class="font-syne font-bold text-3xl uppercase leading-tight mb-4">Víz & Szennyvíz</h3>
+                    <p class="font-space text-sm opacity-70 group-hover:opacity-100 transition-opacity">Teljes hálózatok kiépítése. Központi vízlágyítók és víztisztítók telepítése a lágy, selymes és egészséges vízért.</p>
+                </div>
+            </div>
+
+            <!-- Service Card 4 -->
+            <div class="group relative overflow-hidden h-[400px] p-8 flex flex-col justify-between hover-target reveal" style="transition-delay: 300ms;">
+                <div class="absolute inset-0 bg-brand-accent transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-0 dither-bg"></div>
+                <div class="relative z-10 text-white group-hover:text-white transition-colors duration-300">
+                    <div class="w-12 h-12 mb-6 border-2 border-white/30 rounded-full flex items-center justify-center group-hover:border-white transition-colors">04</div>
+                    <h3 class="font-syne font-bold text-3xl uppercase leading-tight mb-4">Generál Kivitelezés</h3>
+                    <p class="font-space text-sm opacity-70 group-hover:opacity-100 transition-opacity">Ipari létesítmények, társasházak és közintézmények komplex gépészeti tervezése, kivitelezése és üzemeltetése.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: PROCESS / HOW IT WORKS -->
+    <section class="relative z-10 max-w-screen-2xl mx-auto px-6 py-32 border-b border-white/20">
+        <h2 class="font-syne font-black text-5xl md:text-7xl uppercase mb-16 text-center reveal">Munkafolyamat</h2>
+        
+        <div class="flex flex-col md:flex-row gap-8 justify-between relative">
+            <!-- Decorative connecting line for desktop -->
+            <div class="hidden md:block absolute top-12 left-0 w-full h-[1px] bg-white/20 z-0"></div>
+            
+            <div class="relative z-10 flex-1 bg-brand-dark p-6 border border-white/10 reveal">
+                <div class="text-brand-neon font-syne font-black text-4xl mb-4">01</div>
+                <h4 class="font-bold font-space uppercase tracking-widest mb-2">Tervezés & Ajánlat</h4>
+                <p class="text-white/60 font-space text-sm">Díjmentes helyszíni felmérés, konzultáció és személyre szabott, transzparens árajánlat készítése.</p>
+            </div>
+            <div class="relative z-10 flex-1 bg-brand-dark p-6 border border-white/10 reveal" style="transition-delay: 100ms;">
+                <div class="text-brand-blue font-syne font-black text-4xl mb-4">02</div>
+                <h4 class="font-bold font-space uppercase tracking-widest mb-2">Kivitelezés</h4>
+                <p class="text-white/60 font-space text-sm">Precíz, határidőre történő munkavégzés saját szakembergárdával és professzionális eszközparkkal.</p>
+            </div>
+            <div class="relative z-10 flex-1 bg-brand-dark p-6 border border-white/10 reveal" style="transition-delay: 200ms;">
+                <div class="text-brand-accent font-syne font-black text-4xl mb-4">03</div>
+                <h4 class="font-bold font-space uppercase tracking-widest mb-2">Beüzemelés</h4>
+                <p class="text-white/60 font-space text-sm">Rendszerek szakszerű indítása, beállítása és finomhangolása a maximális hatékonyság érdekében.</p>
+            </div>
+            <div class="relative z-10 flex-1 bg-brand-dark p-6 border border-white/10 reveal" style="transition-delay: 300ms;">
+                <div class="text-white font-syne font-black text-4xl mb-4">04</div>
+                <h4 class="font-bold font-space uppercase tracking-widest mb-2">Üzemeltetés</h4>
+                <p class="text-white/60 font-space text-sm">0-24 órás karbantartás, hibaelhárítás és biztonságtechnikai felülvizsgálatok hosszú távon.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PROMOTIONS -->
+    <section id="promo" class="relative z-10 py-32 bg-brand-accent text-brand-dark overflow-hidden hover-target dither-bg">
+        <div class="max-w-screen-xl mx-auto px-6 text-center relative z-10 reveal">
+            <h2 class="font-syne font-black text-5xl md:text-8xl uppercase tracking-tighter mb-6">
+                Készüljön fel a <br><span class="text-white">Fűtésre</span>
+            </h2>
+            <p class="font-space font-bold text-xl md:text-3xl max-w-3xl mx-auto mb-10 text-brand-dark/80">
+                Spóroljon a fűtésszámlán! Ellenőriztesse rendszerét, vagy váltson energiatakarékos hőszivattyúra és klímára.
+            </p>
+            <a href="#contact" class="inline-block px-12 py-5 bg-brand-dark text-white font-syne font-bold text-xl uppercase tracking-widest hover:bg-white hover:text-brand-dark transition-colors duration-300">
+                Kérjen Ajánlatot
+            </a>
+        </div>
+        
+        <!-- Background decorative massive text -->
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none opacity-10">
+            <h2 class="font-syne font-black text-[20vw] leading-none uppercase whitespace-nowrap">Akció Akció</h2>
+        </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT / FOOTER -->
+    <footer id="contact" class="relative z-10 bg-brand-dark border-t border-white/20 pt-32 pb-16 px-6">
+        <div class="max-w-screen-2xl mx-auto reveal">
+            <h2 class="font-syne font-black text-[clamp(4rem,10vw,12rem)] leading-none uppercase tracking-tighter text-outline mb-16 hover:text-white transition-colors duration-500 hover-target break-words">
+                Kapcsolat
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 font-space border-t border-white/20 pt-12">
+                <div>
+                    <h4 class="text-white/50 uppercase tracking-widest text-sm mb-4">Központ</h4>
+                    <p class="text-2xl font-bold">3527 Miskolc<br>Vásártéri utca 7.</p>
+                </div>
+                <div>
+                    <h4 class="text-white/50 uppercase tracking-widest text-sm mb-4">Telefon</h4>
+                    <a href="tel:+36205727260" class="text-2xl font-bold hover:text-brand-neon transition-colors hover-target">+36 (20) 572-7260</a>
+                </div>
+                <div>
+                    <h4 class="text-white/50 uppercase tracking-widest text-sm mb-4">Email</h4>
+                    <a href="mailto:info@gravina.hu" class="text-2xl font-bold hover:text-brand-neon transition-colors hover-target">info@gravina.hu</a>
+                </div>
+            </div>
+            
+            <div class="mt-32 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 font-space text-sm">
+                <p>&copy; 2003-2026 GRAVINA Gépészeti Szerelő Kft. Minden jog fenntartva.</p>
+                <p>Enterprise Maximalist Redesign</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // ==========================================
+        // 1. CUSTOM CURSOR
+        // ==========================================
+        const cursor = document.getElementById('cursor');
+        const hoverTargets = document.querySelectorAll('.hover-target, a, button');
+        
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = `${e.clientX}px`;
+            cursor.style.top = `${e.clientY}px`;
+        });
+
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+            target.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+        });
+
+        // ==========================================
+        // 2. HERO TEXT SHADER (SVG Displacement)
+        // ==========================================
+        const heroZone = document.getElementById('hero-interactive-zone');
+        const displacementMap = document.getElementById('text-displacement');
+        let targetScale = 0;
+        let currentScale = 0;
+
+        heroZone.addEventListener('mousemove', (e) => {
+            // Calculate velocity or simple distance to create dynamic wavy intensity
+            const rect = heroZone.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Map coordinates to a groovy displacement scale (between 20 and 50)
+            targetScale = 30 + Math.sin(x / 100) * 20 + Math.cos(y / 100) * 20;
+        });
+
+        heroZone.addEventListener('mouseleave', () => {
+            targetScale = 0;
+        });
+
+        function animateTextShader() {
+            currentScale += (targetScale - currentScale) * 0.05; // Smooth interpolation
+            displacementMap.setAttribute('scale', currentScale);
+            requestAnimationFrame(animateTextShader);
+        }
+        animateTextShader();
+
+        // ==========================================
+        // 3. SCROLL REVEAL ANIMATIONS
+        // ==========================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Unobserve after reveal
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ==========================================
+        // 4. WEBGL BACKGROUND SHADER
+        // ==========================================
+        const canvas = document.getElementById('webgl-bg');
+        const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+
+        if (gl) {
+            // Vertex Shader
+            const vsSource = `
+                attribute vec2 a_position;
+                void main() {
+                    gl_Position = vec4(a_position, 0.0, 1.0);
+                }
+            `;
+
+            // Fragment Shader (Maximalist Wavy Dither)
+            const fsSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+                uniform vec2 u_mouse;
+
+                // Minimal noise function
+                float noise(vec2 p) {
+                    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+                }
+                
+                float smoothNoise(vec2 p) {
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+                    f = f * f * (3.0 - 2.0 * f);
+                    float a = noise(i);
+                    float b = noise(i + vec2(1.0, 0.0));
+                    float c = noise(i + vec2(0.0, 1.0));
+                    float d = noise(i + vec2(1.0, 1.0));
+                    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+                }
+
+                void main() {
+                    // Setup UVs and aspect ratio
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    vec2 pos = uv * 2.0 - 1.0;
+                    pos.x *= u_resolution.x / u_resolution.y;
+
+                    // Mouse Interaction
+                    vec2 mousePos = u_mouse * 2.0 - 1.0;
+                    mousePos.x *= u_resolution.x / u_resolution.y;
+                    
+                    float mDist = length(pos - mousePos);
+                    float mForce = exp(-mDist * 3.0);
+                    pos += normalize(pos - mousePos) * mForce * 0.15;
+
+                    // Wavy Fluid Motion
+                    float n1 = smoothNoise(pos * 1.5 + u_time * 0.15);
+                    float n2 = smoothNoise(pos * 3.0 - u_time * 0.2 + n1);
+
+                    // Deep Enterprise vs Maximalist Colors
+                    vec3 bgDark = vec3(0.01, 0.01, 0.02);
+                    vec3 brandBlue = vec3(0.0, 0.2, 0.8);
+                    vec3 neonPink = vec3(0.8, 0.05, 0.4);
+
+                    vec3 color = mix(bgDark, brandBlue, n2 * 0.4);
+                    color = mix(color, neonPink, n1 * 0.2 * (1.0 - uv.y));
+
+                    // Pure GPU 4x4 Bayer Dithering
+                    int x = int(mod(gl_FragCoord.x, 4.0));
+                    int y = int(mod(gl_FragCoord.y, 4.0));
+                    float dither = 0.0;
+                    if(x==0&&y==0) dither = 0.0625; else if(x==2&&y==0) dither = 0.5625; else if(x==1&&y==2) dither = 0.3125; else if(x==3&&y==2) dither = 0.8125;
+                    else if(x==0&&y==2) dither = 0.75; else if(x==2&&y==2) dither = 0.25; else if(x==1&&y==0) dither = 1.0; else if(x==3&&y==0) dither = 0.5;
+                    else if(x==0&&y==1) dither = 0.4375; else if(x==2&&y==1) dither = 0.9375; else if(x==1&&y==3) dither = 0.6875; else if(x==3&&y==3) dither = 0.1875;
+                    else if(x==0&&y==3) dither = 0.875; else if(x==2&&y==3) dither = 0.375; else if(x==1&&y==1) dither = 0.125; else if(x==3&&y==1) dither = 0.625;
+
+                    // Apply dither to prevent banding and add texture
+                    color += (dither - 0.5) * 0.08;
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            // Compile Shader Helper
+            function createShader(type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error('Shader compile failed:', gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = createShader(gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = createShader(gl.FRAGMENT_SHADER, fsSource);
+
+            // Link Program
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            // Fullscreen Quad Buffer
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+                -1.0, -1.0,  1.0, -1.0, -1.0,  1.0,
+                -1.0,  1.0,  1.0, -1.0,  1.0,  1.0
+            ]), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "a_position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            // Uniforms Locations
+            const resLocation = gl.getUniformLocation(program, "u_resolution");
+            const timeLocation = gl.getUniformLocation(program, "u_time");
+            const mouseLocation = gl.getUniformLocation(program, "u_mouse");
+
+            // Mouse tracking for WebGL
+            let mouseX = 0.5;
+            let mouseY = 0.5;
+            let targetMouseX = 0.5;
+            let targetMouseY = 0.5;
+
+            window.addEventListener('mousemove', (e) => {
+                targetMouseX = e.clientX / window.innerWidth;
+                targetMouseY = 1.0 - (e.clientY / window.innerHeight); // Invert Y for WebGL
+            });
+
+            // Resize handling
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+                gl.uniform2f(resLocation, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Render Loop
+            let startTime = Date.now();
+            function renderWebGL() {
+                const currentTime = (Date.now() - startTime) / 1000.0;
+                
+                // Interpolate mouse for smooth shader interaction
+                mouseX += (targetMouseX - mouseX) * 0.05;
+                mouseY += (targetMouseY - mouseY) * 0.05;
+
+                gl.uniform1f(timeLocation, currentTime);
+                gl.uniform2f(mouseLocation, mouseX, mouseY);
+
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(renderWebGL);
+            }
+            renderWebGL();
+        } else {
+            console.warn("WebGL not supported, falling back to CSS background.");
+        }
+    </script>
+</body>
+</html>
