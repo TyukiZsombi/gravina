@@ -3,29 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GRAVINA Kft. | Épületgépészet Enterprise</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <title>GRAVINA Kft. | Precizitás, szakértelem, megbízhatóság</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        syne: ['Syne', 'sans-serif'],
-                        space: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
                     },
                     colors: {
                         brand: {
-                            dark: '#030305',
-                            neon: '#ff1493', // Maximalist pink
-                            blue: '#0033ff', // Enterprise blue
-                            accent: '#ff5500', // Heat/Energy
+                            dark: '#0f172a',    // Navy
+                            light: '#1e293b',   // Slate
+                            accent: '#f97316',  // Orange
+                            accentHover: '#ea580c',
+                            blue: '#0284c7',    // Water/Cooling
+                            gray: '#f8fafc'
                         }
                     }
                 }
@@ -34,525 +41,592 @@
     </script>
 
     <style>
-        /* Custom Utilities & Maximalist Details */
-        body {
-            background-color: theme('colors.brand.dark');
-            color: white;
-            overflow-x: hidden;
-            cursor: none; /* Hide default cursor for custom one */
-        }
+        /* Custom Utilities */
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
         
-        ::selection {
-            background-color: theme('colors.brand.neon');
-            color: white;
-        }
-
-        .text-outline {
-            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.8);
-            color: transparent;
-            transition: all 0.3s ease;
-        }
+        /* Smooth Fade In Animation */
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
         
-        .text-outline:hover {
-            -webkit-text-stroke: 2px theme('colors.brand.neon');
-            color: rgba(255, 20, 147, 0.2);
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* SVG Filter Target */
-        .shader-text {
-            filter: url(#wavy-text);
-            will-change: filter, transform;
-        }
-
-        /* CSS Dithering Pattern for foreground elements */
-        .dither-bg {
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h1v1H0zm2 1h1v1H2zm-1 1h1v1H1zm2 1h1v1H3z' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
-            background-repeat: repeat;
-        }
-
-        /* Infinite Marquee */
-        .marquee-track {
-            display: flex;
-            width: fit-content;
-            animation: marquee 25s linear infinite;
-        }
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* Custom Cursor */
-        #cursor {
-            position: fixed;
-            top: 0; left: 0;
-            width: 20px; height: 20px;
-            background: white;
-            border-radius: 50%;
-            pointer-events: none;
-            mix-blend-mode: difference;
-            transform: translate(-50%, -50%);
-            z-index: 9999;
-            transition: width 0.3s, height 0.3s;
-        }
-        #cursor.hovering {
-            width: 60px; height: 60px;
-        }
-
-        /* Smooth reveal utilities */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        /* Hide scrollbar for brand-stripe but keep functionality */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="antialiased">
-
-    <!-- Global SVG Filter Definition for Hero Text -->
-    <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
-        <filter id="wavy-text" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise">
-                <animate attributeName="baseFrequency" values="0.01; 0.02; 0.01" dur="8s" repeatCount="indefinite" />
-            </feTurbulence>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" id="text-displacement" />
-        </filter>
-    </svg>
-
-    <!-- Custom Cursor -->
-    <div id="cursor" class="hidden md:block"></div>
-
-    <!-- WebGL Background Canvas -->
-    <canvas id="webgl-bg" class="fixed inset-0 w-full h-full -z-10 pointer-events-none"></canvas>
+<body class="bg-white text-slate-700 antialiased selection:bg-brand-accent selection:text-white">
 
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 border-b border-white/10 bg-brand-dark/50 backdrop-blur-md mix-blend-screen">
-        <div class="max-w-screen-2xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="font-syne font-black text-2xl tracking-tighter uppercase cursor-pointer hover-target">GRAVINA Kft.</div>
-            <div class="hidden md:flex gap-8 font-space text-sm font-bold uppercase tracking-widest">
-                <a href="#about" class="hover:text-brand-neon transition-colors hover-target">Rólunk</a>
-                <a href="#services" class="hover:text-brand-neon transition-colors hover-target">Szolgáltatások</a>
-                <a href="#promo" class="hover:text-brand-neon transition-colors hover-target">Akció</a>
-                <a href="#contact" class="hover:text-brand-neon transition-colors hover-target">Kapcsolat</a>
+    <nav class="fixed w-full z-50 bg-brand-dark/95 backdrop-blur-sm border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Area -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-2">
+                        <!-- Placeholder for Logo -->
+                        <div class="w-10 h-10 bg-brand-accent rounded flex items-center justify-center text-white font-bold text-xl">
+                            G
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-heading font-bold text-white text-xl tracking-tight leading-none">GRAVINA Kft.</span>
+                            <span class="text-brand-accent text-xs font-semibold uppercase tracking-wider">Épületgépészet</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#rolunk" class="text-slate-300 hover:text-white transition-colors text-sm font-medium">Bemutatkozás</a>
+                    <a href="#szolgaltatasok" class="text-slate-300 hover:text-white transition-colors text-sm font-medium">Szolgáltatások</a>
+                    <a href="#aktualitasok" class="text-slate-300 hover:text-white transition-colors text-sm font-medium">Aktualitások</a>
+                    <a href="#akciok" class="text-brand-accent hover:text-brand-accentHover font-bold transition-colors text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-fire"></i> Akciók
+                    </a>
+                    <a href="#kapcsolat" class="bg-brand-accent hover:bg-brand-accentHover text-white px-5 py-2.5 rounded-md font-semibold transition-colors text-sm">
+                        Ajánlatkérés
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-light border-t border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#rolunk" class="mobile-link block px-3 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-md">Bemutatkozás</a>
+                <a href="#szolgaltatasok" class="mobile-link block px-3 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-md">Szolgáltatások</a>
+                <a href="#aktualitasok" class="mobile-link block px-3 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-md">Aktualitások</a>
+                <a href="#akciok" class="mobile-link block px-3 py-3 text-base font-bold text-brand-accent hover:bg-white/5 rounded-md">Akciók</a>
+                <a href="#kapcsolat" class="mobile-link block mt-4 text-center bg-brand-accent text-white px-3 py-3 rounded-md font-semibold">Ajánlatkérés</a>
             </div>
         </div>
     </nav>
 
-    <!-- SECTION 1: HERO -->
-    <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center pt-20 px-4 overflow-hidden">
-        <div id="hero-interactive-zone" class="relative z-10 w-full max-w-[100vw] flex flex-col items-center hover-target">
-            <!-- Responsive clamped text, word-break to prevent overflow -->
-            <h1 class="shader-text font-syne font-black text-[clamp(3rem,12vw,15rem)] leading-[0.85] text-center uppercase tracking-tighter break-words hyphens-auto w-full max-w-full">
-                Gravina<br>
-                <span class="text-outline">Gépészet</span>
-            </h1>
-            <p class="mt-8 font-space text-[clamp(1rem,2vw,1.5rem)] text-white/80 font-bold tracking-widest uppercase text-center max-w-2xl reveal">
-                Precizitás. Szakértelem. Megbízhatóság.<br>
-                <span class="text-brand-blue">2003 óta.</span>
-            </p>
+    <!-- Hero Section -->
+    <section class="relative pt-20 pb-32 flex items-center min-h-[90vh] bg-brand-dark overflow-hidden">
+        <!-- Background Overlay / Image Placeholder -->
+        <div class="absolute inset-0 z-0">
+            <!-- Eredeti kép helye: Ide jöhet egy jó minőségű ipari gépészeti kép -->
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-transparent"></div>
         </div>
-        
-        <!-- Scroll indicator -->
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 reveal delay-500">
-            <span class="font-space text-xs tracking-[0.2em] uppercase text-white/50">Görgessen lefelé</span>
-            <div class="w-[1px] h-12 bg-gradient-to-b from-white/50 to-transparent"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl fade-in">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+                    Bosch & Westen Márkaszerviz
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-6">
+                    Precizitás, szakértelem, megbízhatóság.
+                </h1>
+                <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl">
+                    Válassza a GRAVINA Kft.-t, az épületgépészet szakértőjét! Komplex rendszerek kulcsrakész megvalósítása több mint 20 év tapasztalatával, Miskolcon és környékén.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#kapcsolat" class="bg-brand-accent hover:bg-brand-accentHover text-white text-center px-8 py-4 rounded-md font-bold text-lg transition-all shadow-lg shadow-brand-accent/30 flex items-center justify-center gap-2">
+                        Díjmentes ajánlatkérés <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#szolgaltatasok" class="bg-white/10 hover:bg-white/20 text-white text-center px-8 py-4 rounded-md font-semibold text-lg backdrop-blur-sm border border-white/10 transition-all">
+                        Szolgáltatásaink
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- MARQUEE -->
-    <div class="w-full overflow-hidden border-y border-white/20 bg-white/5 backdrop-blur-sm py-4 relative z-10">
-        <div class="marquee-track font-syne font-black text-4xl md:text-6xl uppercase tracking-tighter text-white/50 whitespace-nowrap">
-            <span class="px-8 text-outline">Kiváló Minőség</span> • <span class="px-8">Generálkivitelezés</span> • <span class="px-8 text-outline">100% Magyar Tulajdon</span> • <span class="px-8">Szakértelem</span> • 
-            <span class="px-8 text-outline">Kiváló Minőség</span> • <span class="px-8">Generálkivitelezés</span> • <span class="px-8 text-outline">100% Magyar Tulajdon</span> • <span class="px-8">Szakértelem</span> •
+    <!-- Brands Strip -->
+    <div class="bg-brand-light py-6 border-b border-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 overflow-hidden">
+            <p class="text-center text-slate-400 text-sm font-semibold uppercase tracking-wider mb-4">Márkáink és Partnereink</p>
+            <div class="flex flex-wrap justify-center items-center gap-6 md:gap-12 opacity-70 grayscale">
+                <!-- Eredeti márkák felsorolása szövegesen / ikonikusan -->
+                <span class="text-white font-heading font-bold text-lg md:text-xl">BOSCH</span>
+                <span class="text-white font-heading font-bold text-lg md:text-xl">Midea</span>
+                <span class="text-white font-heading font-bold text-lg md:text-xl">Westen</span>
+                <span class="text-white font-heading font-bold text-lg md:text-xl">Beretta</span>
+                <span class="text-white font-heading font-bold text-lg md:text-xl">brilon</span>
+                <span class="text-white font-heading font-bold text-lg md:text-xl">Geberit</span>
+                <span class="text-white font-heading font-bold text-lg md:text-xl">kekelit</span>
+                <span class="text-white font-heading font-bold text-lg md:text-xl">Uponor</span>
+                <span class="text-white font-heading font-bold text-lg md:text-xl">Pipelife</span>
+                <span class="text-white font-heading font-bold text-lg md:text-xl">BWT</span>
+            </div>
         </div>
     </div>
 
-    <!-- SECTION 2: ABOUT -->
-    <section id="about" class="relative z-10 max-w-screen-2xl mx-auto px-6 py-32">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div class="reveal">
-                <h2 class="font-syne font-black text-6xl md:text-8xl leading-none uppercase mb-8">
-                    Több mint<br> <span class="text-brand-blue">20 év</span><br>Tapasztalat
-                </h2>
-                <div class="h-[2px] w-full bg-white/20 mb-8"></div>
-                <p class="font-space text-xl text-white/80 leading-relaxed max-w-lg">
-                    A Gravina Gépészeti Szerelő Kft. 2003 óta a megbízható és precíz épületgépészet szakértője. Saját gépparkkal, magas színvonalú szerszámkészlettel és tapasztalt csapattal valósítjuk meg a legkomplexebb ipari és lakossági projekteket is.
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-2 gap-4 reveal">
-                <div class="aspect-square border border-white/20 dither-bg flex flex-col items-center justify-center p-6 text-center hover:bg-white hover:text-black transition-colors duration-500 hover-target group">
-                    <span class="font-syne font-black text-5xl md:text-7xl group-hover:text-brand-blue transition-colors">100%</span>
-                    <span class="font-space font-bold uppercase tracking-widest text-sm mt-2">Magyar tulajdon</span>
-                </div>
-                <div class="aspect-square border border-white/20 flex flex-col items-center justify-center p-6 text-center hover:bg-brand-neon transition-colors duration-500 hover-target">
-                    <span class="font-syne font-black text-5xl md:text-7xl">0-24</span>
-                    <span class="font-space font-bold uppercase tracking-widest text-sm mt-2">Karbantartás</span>
-                </div>
-                <div class="aspect-square border border-white/20 flex flex-col items-center justify-center p-6 text-center hover:bg-brand-blue transition-colors duration-500 hover-target col-span-2">
-                    <span class="font-syne font-black text-4xl md:text-5xl">BOSCH & WESTEN</span>
-                    <span class="font-space font-bold uppercase tracking-widest text-sm mt-2">Hivatalos Márkaszerviz</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: SERVICES -->
-    <section id="services" class="relative z-10 border-t border-white/20 bg-brand-dark">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/20">
-            
-            <!-- Service Card 1 -->
-            <div class="group relative overflow-hidden h-[400px] p-8 flex flex-col justify-between hover-target reveal">
-                <div class="absolute inset-0 bg-brand-blue transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-0 dither-bg"></div>
-                <div class="relative z-10 text-white group-hover:text-white transition-colors duration-300">
-                    <div class="w-12 h-12 mb-6 border-2 border-white/30 rounded-full flex items-center justify-center group-hover:border-white transition-colors">01</div>
-                    <h3 class="font-syne font-bold text-3xl uppercase leading-tight mb-4">Gáz, Fűtés & Hűtés</h3>
-                    <p class="font-space text-sm opacity-70 group-hover:opacity-100 transition-opacity">Gázkazáncsere, hőszivattyúk telepítése, korszerű és energiatakarékos kondenzációs rendszerek kulcsrakész kivitelezése.</p>
-                </div>
-            </div>
-
-            <!-- Service Card 2 -->
-            <div class="group relative overflow-hidden h-[400px] p-8 flex flex-col justify-between hover-target reveal" style="transition-delay: 100ms;">
-                <div class="absolute inset-0 bg-brand-neon transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-0 dither-bg"></div>
-                <div class="relative z-10 text-white group-hover:text-white transition-colors duration-300">
-                    <div class="w-12 h-12 mb-6 border-2 border-white/30 rounded-full flex items-center justify-center group-hover:border-white transition-colors">02</div>
-                    <h3 class="font-syne font-bold text-3xl uppercase leading-tight mb-4">Légtechnika Rendzser</h3>
-                    <p class="font-space text-sm opacity-70 group-hover:opacity-100 transition-opacity">Hővisszanyerős lakás és helyiség szellőztetők. Folyamatos friss levegő jelentős energiamegtakarítás mellett.</p>
-                </div>
-            </div>
-
-            <!-- Service Card 3 -->
-            <div class="group relative overflow-hidden h-[400px] p-8 flex flex-col justify-between hover-target reveal" style="transition-delay: 200ms;">
-                <div class="absolute inset-0 bg-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-0 dither-bg"></div>
-                <div class="relative z-10 text-white group-hover:text-brand-dark transition-colors duration-300">
-                    <div class="w-12 h-12 mb-6 border-2 border-white/30 rounded-full flex items-center justify-center group-hover:border-brand-dark transition-colors">03</div>
-                    <h3 class="font-syne font-bold text-3xl uppercase leading-tight mb-4">Víz & Szennyvíz</h3>
-                    <p class="font-space text-sm opacity-70 group-hover:opacity-100 transition-opacity">Teljes hálózatok kiépítése. Központi vízlágyítók és víztisztítók telepítése a lágy, selymes és egészséges vízért.</p>
-                </div>
-            </div>
-
-            <!-- Service Card 4 -->
-            <div class="group relative overflow-hidden h-[400px] p-8 flex flex-col justify-between hover-target reveal" style="transition-delay: 300ms;">
-                <div class="absolute inset-0 bg-brand-accent transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-0 dither-bg"></div>
-                <div class="relative z-10 text-white group-hover:text-white transition-colors duration-300">
-                    <div class="w-12 h-12 mb-6 border-2 border-white/30 rounded-full flex items-center justify-center group-hover:border-white transition-colors">04</div>
-                    <h3 class="font-syne font-bold text-3xl uppercase leading-tight mb-4">Generál Kivitelezés</h3>
-                    <p class="font-space text-sm opacity-70 group-hover:opacity-100 transition-opacity">Ipari létesítmények, társasházak és közintézmények komplex gépészeti tervezése, kivitelezése és üzemeltetése.</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SECTION 4: PROCESS / HOW IT WORKS -->
-    <section class="relative z-10 max-w-screen-2xl mx-auto px-6 py-32 border-b border-white/20">
-        <h2 class="font-syne font-black text-5xl md:text-7xl uppercase mb-16 text-center reveal">Munkafolyamat</h2>
-        
-        <div class="flex flex-col md:flex-row gap-8 justify-between relative">
-            <!-- Decorative connecting line for desktop -->
-            <div class="hidden md:block absolute top-12 left-0 w-full h-[1px] bg-white/20 z-0"></div>
-            
-            <div class="relative z-10 flex-1 bg-brand-dark p-6 border border-white/10 reveal">
-                <div class="text-brand-neon font-syne font-black text-4xl mb-4">01</div>
-                <h4 class="font-bold font-space uppercase tracking-widest mb-2">Tervezés & Ajánlat</h4>
-                <p class="text-white/60 font-space text-sm">Díjmentes helyszíni felmérés, konzultáció és személyre szabott, transzparens árajánlat készítése.</p>
-            </div>
-            <div class="relative z-10 flex-1 bg-brand-dark p-6 border border-white/10 reveal" style="transition-delay: 100ms;">
-                <div class="text-brand-blue font-syne font-black text-4xl mb-4">02</div>
-                <h4 class="font-bold font-space uppercase tracking-widest mb-2">Kivitelezés</h4>
-                <p class="text-white/60 font-space text-sm">Precíz, határidőre történő munkavégzés saját szakembergárdával és professzionális eszközparkkal.</p>
-            </div>
-            <div class="relative z-10 flex-1 bg-brand-dark p-6 border border-white/10 reveal" style="transition-delay: 200ms;">
-                <div class="text-brand-accent font-syne font-black text-4xl mb-4">03</div>
-                <h4 class="font-bold font-space uppercase tracking-widest mb-2">Beüzemelés</h4>
-                <p class="text-white/60 font-space text-sm">Rendszerek szakszerű indítása, beállítása és finomhangolása a maximális hatékonyság érdekében.</p>
-            </div>
-            <div class="relative z-10 flex-1 bg-brand-dark p-6 border border-white/10 reveal" style="transition-delay: 300ms;">
-                <div class="text-white font-syne font-black text-4xl mb-4">04</div>
-                <h4 class="font-bold font-space uppercase tracking-widest mb-2">Üzemeltetés</h4>
-                <p class="text-white/60 font-space text-sm">0-24 órás karbantartás, hibaelhárítás és biztonságtechnikai felülvizsgálatok hosszú távon.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 5: PROMOTIONS -->
-    <section id="promo" class="relative z-10 py-32 bg-brand-accent text-brand-dark overflow-hidden hover-target dither-bg">
-        <div class="max-w-screen-xl mx-auto px-6 text-center relative z-10 reveal">
-            <h2 class="font-syne font-black text-5xl md:text-8xl uppercase tracking-tighter mb-6">
-                Készüljön fel a <br><span class="text-white">Fűtésre</span>
-            </h2>
-            <p class="font-space font-bold text-xl md:text-3xl max-w-3xl mx-auto mb-10 text-brand-dark/80">
-                Spóroljon a fűtésszámlán! Ellenőriztesse rendszerét, vagy váltson energiatakarékos hőszivattyúra és klímára.
-            </p>
-            <a href="#contact" class="inline-block px-12 py-5 bg-brand-dark text-white font-syne font-bold text-xl uppercase tracking-widest hover:bg-white hover:text-brand-dark transition-colors duration-300">
-                Kérjen Ajánlatot
-            </a>
-        </div>
-        
-        <!-- Background decorative massive text -->
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none opacity-10">
-            <h2 class="font-syne font-black text-[20vw] leading-none uppercase whitespace-nowrap">Akció Akció</h2>
-        </div>
-    </section>
-
-    <!-- SECTION 6: CONTACT / FOOTER -->
-    <footer id="contact" class="relative z-10 bg-brand-dark border-t border-white/20 pt-32 pb-16 px-6">
-        <div class="max-w-screen-2xl mx-auto reveal">
-            <h2 class="font-syne font-black text-[clamp(4rem,10vw,12rem)] leading-none uppercase tracking-tighter text-outline mb-16 hover:text-white transition-colors duration-500 hover-target break-words">
-                Kapcsolat
-            </h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 font-space border-t border-white/20 pt-12">
-                <div>
-                    <h4 class="text-white/50 uppercase tracking-widest text-sm mb-4">Központ</h4>
-                    <p class="text-2xl font-bold">3527 Miskolc<br>Vásártéri utca 7.</p>
-                </div>
-                <div>
-                    <h4 class="text-white/50 uppercase tracking-widest text-sm mb-4">Telefon</h4>
-                    <a href="tel:+36205727260" class="text-2xl font-bold hover:text-brand-neon transition-colors hover-target">+36 (20) 572-7260</a>
-                </div>
-                <div>
-                    <h4 class="text-white/50 uppercase tracking-widest text-sm mb-4">Email</h4>
-                    <a href="mailto:info@gravina.hu" class="text-2xl font-bold hover:text-brand-neon transition-colors hover-target">info@gravina.hu</a>
-                </div>
-            </div>
-            
-            <div class="mt-32 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 font-space text-sm">
-                <p>&copy; 2003-2026 GRAVINA Gépészeti Szerelő Kft. Minden jog fenntartva.</p>
-                <p>Enterprise Maximalist Redesign</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- INTERACTIVE SCRIPTS -->
-    <script>
-        // ==========================================
-        // 1. CUSTOM CURSOR
-        // ==========================================
-        const cursor = document.getElementById('cursor');
-        const hoverTargets = document.querySelectorAll('.hover-target, a, button');
-        
-        window.addEventListener('mousemove', (e) => {
-            cursor.style.left = `${e.clientX}px`;
-            cursor.style.top = `${e.clientY}px`;
-        });
-
-        hoverTargets.forEach(target => {
-            target.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-            target.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-        });
-
-        // ==========================================
-        // 2. HERO TEXT SHADER (SVG Displacement)
-        // ==========================================
-        const heroZone = document.getElementById('hero-interactive-zone');
-        const displacementMap = document.getElementById('text-displacement');
-        let targetScale = 0;
-        let currentScale = 0;
-
-        heroZone.addEventListener('mousemove', (e) => {
-            // Calculate velocity or simple distance to create dynamic wavy intensity
-            const rect = heroZone.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            // Map coordinates to a groovy displacement scale (between 20 and 50)
-            targetScale = 30 + Math.sin(x / 100) * 20 + Math.cos(y / 100) * 20;
-        });
-
-        heroZone.addEventListener('mouseleave', () => {
-            targetScale = 0;
-        });
-
-        function animateTextShader() {
-            currentScale += (targetScale - currentScale) * 0.05; // Smooth interpolation
-            displacementMap.setAttribute('scale', currentScale);
-            requestAnimationFrame(animateTextShader);
-        }
-        animateTextShader();
-
-        // ==========================================
-        // 3. SCROLL REVEAL ANIMATIONS
-        // ==========================================
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    // Optional: Unobserve after reveal
-                    // observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // ==========================================
-        // 4. WEBGL BACKGROUND SHADER
-        // ==========================================
-        const canvas = document.getElementById('webgl-bg');
-        const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
-
-        if (gl) {
-            // Vertex Shader
-            const vsSource = `
-                attribute vec2 a_position;
-                void main() {
-                    gl_Position = vec4(a_position, 0.0, 1.0);
-                }
-            `;
-
-            // Fragment Shader (Maximalist Wavy Dither)
-            const fsSource = `
-                precision highp float;
-                uniform vec2 u_resolution;
-                uniform float u_time;
-                uniform vec2 u_mouse;
-
-                // Minimal noise function
-                float noise(vec2 p) {
-                    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
-                }
-                
-                float smoothNoise(vec2 p) {
-                    vec2 i = floor(p);
-                    vec2 f = fract(p);
-                    f = f * f * (3.0 - 2.0 * f);
-                    float a = noise(i);
-                    float b = noise(i + vec2(1.0, 0.0));
-                    float c = noise(i + vec2(0.0, 1.0));
-                    float d = noise(i + vec2(1.0, 1.0));
-                    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
-                }
-
-                void main() {
-                    // Setup UVs and aspect ratio
-                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
-                    vec2 pos = uv * 2.0 - 1.0;
-                    pos.x *= u_resolution.x / u_resolution.y;
-
-                    // Mouse Interaction
-                    vec2 mousePos = u_mouse * 2.0 - 1.0;
-                    mousePos.x *= u_resolution.x / u_resolution.y;
+    <!-- Rólunk / Bemutatkozás -->
+    <section id="rolunk" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl relative z-10 bg-slate-200">
+                        <!-- Placeholder for team/van image -->
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541889028647-52642593b482?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center"></div>
+                    </div>
+                    <!-- Decor element -->
+                    <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-brand-gray rounded-lg z-0 border border-slate-200"></div>
                     
-                    float mDist = length(pos - mousePos);
-                    float mForce = exp(-mDist * 3.0);
-                    pos += normalize(pos - mousePos) * mForce * 0.15;
+                    <div class="absolute -bottom-8 right-8 bg-brand-dark p-6 rounded-lg shadow-xl z-20 border-l-4 border-brand-accent">
+                        <div class="text-4xl font-heading font-bold text-white mb-1">2003</div>
+                        <div class="text-slate-300 text-sm font-medium">Óta a szakmában</div>
+                    </div>
+                </div>
 
-                    // Wavy Fluid Motion
-                    float n1 = smoothNoise(pos * 1.5 + u_time * 0.15);
-                    float n2 = smoothNoise(pos * 3.0 - u_time * 0.2 + n1);
+                <div>
+                    <h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-2">Bemutatkozás</h2>
+                    <h3 class="text-3xl md:text-4xl font-heading font-bold text-brand-dark mb-6">100%-ban magyar magántulajdonú vállalkozás</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed text-lg">
+                        A Gravina Gépészeti Szerelő Kft. 2003 márciusában alakult. Fő tevékenységünk az épületgépészeti generál- és akár részkivitelezés, komplex rendszerek kulcsrakész megvalósításától a részfeladatok elvégzéséig.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center mt-1 mr-3">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </span>
+                            <span class="text-slate-700">A projekteket <strong>saját létszámmal</strong>, saját gépparkkal valósítjuk meg.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center mt-1 mr-3">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </span>
+                            <span class="text-slate-700">Magas színvonalú szerszámkészlettel és minőségi anyaghasználattal dolgozunk.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center mt-1 mr-3">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </span>
+                            <span class="text-slate-700">Ipari létesítmények, lakóépületek, társasházak és közintézmények számára egyaránt.</span>
+                        </li>
+                    </ul>
+                    <a href="#kapcsolat" class="inline-flex items-center font-bold text-brand-dark hover:text-brand-accent transition-colors">
+                        Konzultáljon velünk díjmentesen <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                    // Deep Enterprise vs Maximalist Colors
-                    vec3 bgDark = vec3(0.01, 0.01, 0.02);
-                    vec3 brandBlue = vec3(0.0, 0.2, 0.8);
-                    vec3 neonPink = vec3(0.8, 0.05, 0.4);
+    <!-- Fő Szolgáltatások (Highlights) -->
+    <section id="szolgaltatasok" class="py-20 bg-brand-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-2">Szakértelmünk</h2>
+                <h3 class="text-3xl md:text-4xl font-heading font-bold text-brand-dark mb-4">Komplex Épületgépészeti Rendszerek</h3>
+                <p class="text-slate-600 text-lg">Hatékony és energiatakarékos megoldások a tervezéstől a kivitelezésig és karbantartásig.</p>
+            </div>
 
-                    vec3 color = mix(bgDark, brandBlue, n2 * 0.4);
-                    color = mix(color, neonPink, n1 * 0.2 * (1.0 - uv.y));
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Víz -->
+                <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-shadow border border-slate-100 group">
+                    <div class="w-14 h-14 bg-blue-50 text-brand-blue rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-faucet-drip"></i>
+                    </div>
+                    <h4 class="text-xl font-heading font-bold text-brand-dark mb-3">Víz- és szennyvízhálózat</h4>
+                    <p class="text-slate-600 text-sm mb-4 border-b border-slate-100 pb-4">
+                        <strong class="text-brand-dark">Víztisztító:</strong> „Palack nélkül is tiszta víz minden nap!”<br>
+                        <strong class="text-brand-dark mt-2 block">Vízlágyító:</strong> „Kemény víz helyett selymesen lágy egész otthonában!” Kevesebb vízkő, hosszabb élettartamú gépek, spórolás.
+                    </p>
+                </div>
 
-                    // Pure GPU 4x4 Bayer Dithering
-                    int x = int(mod(gl_FragCoord.x, 4.0));
-                    int y = int(mod(gl_FragCoord.y, 4.0));
-                    float dither = 0.0;
-                    if(x==0&&y==0) dither = 0.0625; else if(x==2&&y==0) dither = 0.5625; else if(x==1&&y==2) dither = 0.3125; else if(x==3&&y==2) dither = 0.8125;
-                    else if(x==0&&y==2) dither = 0.75; else if(x==2&&y==2) dither = 0.25; else if(x==1&&y==0) dither = 1.0; else if(x==3&&y==0) dither = 0.5;
-                    else if(x==0&&y==1) dither = 0.4375; else if(x==2&&y==1) dither = 0.9375; else if(x==1&&y==3) dither = 0.6875; else if(x==3&&y==3) dither = 0.1875;
-                    else if(x==0&&y==3) dither = 0.875; else if(x==2&&y==3) dither = 0.375; else if(x==1&&y==1) dither = 0.125; else if(x==3&&y==1) dither = 0.625;
+                <!-- Gáz és Fűtés -->
+                <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-shadow border border-slate-100 group">
+                    <div class="w-14 h-14 bg-orange-50 text-brand-accent rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <h4 class="text-xl font-heading font-bold text-brand-dark mb-3">Gáz-, fűtési- és hűtési rendszerek</h4>
+                    <p class="text-slate-600 text-sm mb-4 border-b border-slate-100 pb-4">
+                        <strong class="text-brand-dark">Gázkazáncsere:</strong> Egyszerűsített eljárásban, rövid határidővel, rendszermosással, kéménybéleléssel.<br>
+                        <strong class="text-brand-dark mt-2 block">Hőszivattyú:</strong> Új rendszer kiépítése vagy meglévőbe történő illesztés. Megújuló energiák, napkollektor.
+                    </p>
+                </div>
 
-                    // Apply dither to prevent banding and add texture
-                    color += (dither - 0.5) * 0.08;
+                <!-- Légtechnika -->
+                <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-shadow border border-slate-100 group">
+                    <div class="w-14 h-14 bg-slate-50 text-slate-600 rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <h4 class="text-xl font-heading font-bold text-brand-dark mb-3">Légtechnikai rendszerek</h4>
+                    <p class="text-slate-600 text-sm mb-4 border-b border-slate-100 pb-4">
+                        <strong class="text-brand-dark">Hővisszanyerős szellőztető:</strong> Folyamatosan cseréli a magas CO₂ tartalmú levegőt friss, szűrt levegőre, ablaknyitás és energiaveszteség nélkül. Csökkenti a fűtési költségeket!
+                    </p>
+                </div>
+            </div>
 
-                    gl_FragColor = vec4(color, 1.0);
-                }
-            `;
+            <!-- Részletes Szolgáltatások Accordion / Tabs -->
+            <div class="mt-16 bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="p-6 md:p-8 bg-brand-dark text-white">
+                    <h3 class="text-2xl font-heading font-bold">Részletes kivitelezési területek</h3>
+                    <p class="text-slate-300 mt-2 text-sm">Válassza ki a kategóriát a részletes tevékenységi listák megtekintéséhez.</p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row">
+                    <!-- Tab gombok -->
+                    <div class="w-full md:w-1/3 bg-slate-50 border-r border-slate-200 p-4 space-y-2" id="tab-buttons">
+                        <button onclick="switchTab('tab-tarsashaz')" class="tab-btn w-full text-left px-4 py-3 rounded-md font-semibold text-sm transition-colors bg-white border border-slate-200 text-brand-dark shadow-sm" data-target="tab-tarsashaz">Panel / Tégla Társasházak</button>
+                        <button onclick="switchTab('tab-csaladi')" class="tab-btn w-full text-left px-4 py-3 rounded-md font-medium text-sm transition-colors text-slate-600 hover:bg-white hover:text-brand-dark" data-target="tab-csaladi">Családi Házak</button>
+                        <button onclick="switchTab('tab-egyeb')" class="tab-btn w-full text-left px-4 py-3 rounded-md font-medium text-sm transition-colors text-slate-600 hover:bg-white hover:text-brand-dark" data-target="tab-egyeb">Egyéb Kivitelezés & Karbantartás</button>
+                    </div>
 
-            // Compile Shader Helper
-            function createShader(type, source) {
-                const shader = gl.createShader(type);
-                gl.shaderSource(shader, source);
-                gl.compileShader(shader);
-                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-                    console.error('Shader compile failed:', gl.getShaderInfoLog(shader));
-                    gl.deleteShader(shader);
-                    return null;
-                }
-                return shader;
+                    <!-- Tab tartalmak -->
+                    <div class="w-full md:w-2/3 p-6 md:p-8">
+                        
+                        <!-- Társasházak Tab -->
+                        <div id="tab-tarsashaz" class="tab-content block">
+                            <h4 class="text-xl font-heading font-bold text-brand-dark mb-4 border-b pb-2">Panel / téglaépítésű társasházak</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm text-slate-700">
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li>Radiátor csere (szükség esetén fagyasztásos technológiával), áthelyezése.</li>
+                                    <li>Fürdőszobai csőregiszter megszüntetése, kiváltása törölközőszárítós radiátorra.</li>
+                                    <li>Konvektor, fali melegítő csere, javítás.</li>
+                                    <li>Konvektoros lakások átalakítása cirkó kazános központi fűtésre (Konvektor kazán vagy Kondenzációs kombi gázkazán).</li>
+                                    <li>Átfolyós vízmelegítő csere, javítás, átalakítás villanybojlerre.</li>
+                                </ul>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li>Teljes fürdőszoba felújítás (víz/szennyvíz csőcsere minőségi anyagokkal, kád kiváltása zuhanykabinra).</li>
+                                    <li>Wc, Wc tartály csere (javítás), csapcsere, mosogató/mosdó csere.</li>
+                                    <li>Páraelszívó csővezetékének bekötése, falfúrással épületen kívülre.</li>
+                                    <li>Gáztűzhely, gázos sütő, mosógépek bekötése.</li>
+                                    <li>Légkondicionálók telepítése.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Családi Házak Tab -->
+                        <div id="tab-csaladi" class="tab-content hidden">
+                            <h4 class="text-xl font-heading font-bold text-brand-dark mb-4 border-b pb-2">Családi házak</h4>
+                            
+                            <h5 class="font-bold text-slate-800 mb-2 text-sm mt-4">Épülendő házaknál:</h5>
+                            <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 mb-4">
+                                <li>Teljes víz, gáz, fűtésszerelési munkálatok tervezése, kivitelezése.</li>
+                                <li>Hőszivattyús, hűtési, fűtési rendszerek telepítése.</li>
+                            </ul>
+
+                            <h5 class="font-bold text-slate-800 mb-2 text-sm">Meglévő házaknál (épületen belül):</h5>
+                            <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 mb-4 grid grid-cols-1 md:grid-cols-2 gap-x-4">
+                                <li>Radiátor, konvektor, fali melegítő csere, javítás.</li>
+                                <li>Átfolyós vízmelegítő javítás (FÉG, Hévíz) hőcserélő csere, savazás.</li>
+                                <li>Fűtési rendszer korszerűsítése (hőszivattyú, gázkazán), átmosása, karbantartása.</li>
+                                <li>Vegyes tüzelésű kazán beépítése, puffer tárolós automatizált megoldások.</li>
+                                <li>Központi porszívós rendszer kiépítése. Légkondicionálók telepítése.</li>
+                            </ul>
+
+                            <h5 class="font-bold text-slate-800 mb-2 text-sm">Meglévő házaknál (épületen kívül):</h5>
+                            <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
+                                <li>Használati víz, szennyvíz, csapadékvíz hálózat kiépítése, tisztítása.</li>
+                                <li>Kúti vizes rendszerek, automata öntözőrendszerek telepítése, karbantartása.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Egyéb Tab -->
+                        <div id="tab-egyeb" class="tab-content hidden">
+                            <h4 class="text-xl font-heading font-bold text-brand-dark mb-4 border-b pb-2">Egyéb Kivitelezés, Üzemeltetés & Hibaelhárítás</h4>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <h5 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-wrench text-brand-accent mr-2"></i>Karbantartás és Felülvizsgálat:</h5>
+                                    <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
+                                        <li>Biztonságtechnikai felülvizsgálat (gázhálózatok, gázkészülékek).</li>
+                                        <li>Hő és füstelvezető rendszerek, tűzoltóvíz források felülvizsgálata.</li>
+                                        <li>Fűtési rendszerek gépi légtelenítése, átmosása.</li>
+                                        <li>Épületgépészeti üzemeltetés (ügyfeleinknek 0-24 órás hibaelhárítás).</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-bolt text-brand-accent mr-2"></i>Villanyszerelés & Kiegészítő munkák:</h5>
+                                    <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
+                                        <li>Kapcsolók, konnektorok cseréje.</li>
+                                        <li>Régi biztosíték szekrények korszerűsítése.</li>
+                                        <li>Kaputelefonos rendszerek telepítése, cseréje.</li>
+                                        <li>Betonfúrás.</li>
+                                    </ul>
+                                    <div class="mt-4 p-3 bg-red-50 text-red-800 rounded border border-red-100 text-sm font-medium">
+                                        <strong>Gyors hibaelhárítás:</strong> Csőtörés megszüntetés, Duguláselhárítás.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Akciók (Highlight Section) -->
+    <section id="akciok" class="py-20 bg-brand-dark text-white relative overflow-hidden">
+        <!-- Decor pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="inline-block py-1 px-3 rounded-full bg-red-500 text-white font-bold text-sm tracking-widest uppercase mb-4 animate-bounce">Aktuális Akciók</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Ne maradjon le kedvezményeinkről!</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Fűtés Akció -->
+                <div class="bg-gradient-to-br from-brand-accent to-orange-700 rounded-2xl p-8 shadow-2xl border border-white/10 relative overflow-hidden">
+                    <i class="fa-solid fa-fire text-8xl absolute -bottom-4 -right-4 text-white/20"></i>
+                    <h3 class="text-2xl font-heading font-bold mb-2">🔥 Készüljön fel a fűtésre!</h3>
+                    <p class="font-medium text-white/90 italic mb-6">„Most még hőség van, de a tél közeleg – készüljön fel időben!”</p>
+                    <div class="space-y-3 text-sm text-white/90 mb-6 relative z-10">
+                        <p><i class="fa-solid fa-check mr-2"></i>Ellenőriztesse fűtési rendszerét, és ha szükséges, mosassa át!</p>
+                        <p><i class="fa-solid fa-check mr-2"></i>Cserélje régi hőleadóit, kazánját korszerű kondenzációs kazánra vagy hőszivattyúra!</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-md rounded-lg p-4 mb-6 border border-white/30 text-sm font-bold text-white relative z-10">
+                        Szeptember 15-ig történő megrendelés esetén egyedi akciós ajánlatokkal várjuk!
+                    </div>
+                    <a href="#kapcsolat" class="inline-block bg-white text-brand-accent font-bold px-6 py-3 rounded hover:bg-slate-100 transition-colors relative z-10">
+                        Megrendelem az ellenőrzést
+                    </a>
+                </div>
+
+                <!-- Klíma Akciók -->
+                <div class="bg-brand-light rounded-2xl p-8 shadow-2xl border border-white/10">
+                    <h3 class="text-2xl font-heading font-bold mb-6 text-brand-blue flex items-center gap-2">
+                        <i class="fa-solid fa-snowflake"></i> KLÍMA AKCIÓ!
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Hisense -->
+                        <div class="border-b border-white/10 pb-4">
+                            <h4 class="font-bold text-lg mb-2 text-white">Hisense klíma Wings Comfort <span class="text-xs bg-brand-blue/20 text-brand-blue px-2 py-1 rounded ml-2">Fűtésre optimalizált</span></h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm text-slate-300">
+                                <div class="bg-brand-dark/50 p-2 rounded">
+                                    <span class="block text-xs text-slate-500">2,5 kW alapszereléssel</span>
+                                    <span class="font-bold text-white">290.000 Ft</span>
+                                </div>
+                                <div class="bg-brand-dark/50 p-2 rounded">
+                                    <span class="block text-xs text-slate-500">3,5 kW alapszereléssel</span>
+                                    <span class="font-bold text-white">300.000 Ft</span>
+                                </div>
+                                <div class="bg-brand-dark/50 p-2 rounded">
+                                    <span class="block text-xs text-slate-500">5 kW alapszereléssel</span>
+                                    <span class="font-bold text-white">360.000 Ft</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bosch/Hisense Climate -->
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-white">Bosch / Hisense Climate 4000i <span class="text-xs bg-brand-blue/20 text-brand-blue px-2 py-1 rounded ml-2">Fűtésre optimalizált</span></h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-300">
+                                <div class="bg-brand-dark/50 p-2 rounded">
+                                    <span class="block text-xs text-slate-500">2,6 kW alapszereléssel</span>
+                                    <span class="font-bold text-white">320.000 Ft</span>
+                                </div>
+                                <div class="bg-brand-dark/50 p-2 rounded">
+                                    <span class="block text-xs text-slate-500">3,5 kW alapszereléssel</span>
+                                    <span class="font-bold text-white">330.000 Ft</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Aktualitások / Támogatások -->
+    <section id="aktualitasok" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-2">Állami Támogatások</h2>
+                <h3 class="text-3xl font-heading font-bold text-brand-dark">Tegye gazdaságosabbá otthonát!</h3>
+                <p class="text-slate-600 mt-2">Segítünk a kivitelezésben, hogy Ön maximálisan kihasználhassa az aktuális pályázatokat.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Vidéki otthonfelújítás -->
+                <div class="border border-slate-200 rounded-xl p-8 hover:border-brand-accent transition-colors">
+                    <div class="w-12 h-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-house-chimney-window"></i>
+                    </div>
+                    <h4 class="text-xl font-heading font-bold text-brand-dark mb-4">Vidéki otthonfelújítási támogatás (2025)</h4>
+                    <p class="text-sm font-medium text-slate-500 mb-4">Nem csak családosoknak, hanem nyugdíjasoknak is.</p>
+                    
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li><strong class="text-brand-dark">Hol érhető el?</strong> Csak 5000 fő alatti településeken.</li>
+                        <li><strong class="text-brand-dark">Kik pályázhatnak?</strong> Családok legalább 1 gyermekkel (vagy 12 hetes magzattal).</li>
+                        <li><strong class="text-brand-dark">Feltétel:</strong> 2021-22-ben nem használták ki a maximális 3 millió Ft keretet.</li>
+                        <li><strong class="text-brand-dark">Mire használható?</strong> Korszerűsítés, felújítás, tetőcsere, sőt akár kerítés/garázs csinosítás is. A ház kora nem számít.</li>
+                    </ul>
+                </div>
+
+                <!-- KEHOP -->
+                <div class="border border-slate-200 rounded-xl p-8 hover:border-brand-accent transition-colors">
+                    <div class="w-12 h-12 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h4 class="text-xl font-heading font-bold text-brand-dark mb-4">Otthonfelújítási program (KEHOP)</h4>
+                    <p class="text-sm font-medium text-slate-500 mb-4">Nemcsak kistelepüléseknek.</p>
+                    
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li><strong class="text-brand-dark">Hol érhető el?</strong> Bárhol Magyarországon (falu vagy nagyváros).</li>
+                        <li><strong class="text-brand-dark">Kik pályázhatnak?</strong> Gyermek nélküli családok is, de csak 2007. jan. 1. előtt épült házakra.</li>
+                        <li><strong class="text-brand-dark">Feltétel:</strong> Min. 30%-os energetikai hatékonyságjavulást kell elérni.</li>
+                        <li><strong class="text-brand-dark">Támogatható:</strong> Külső hőszigetelés, nyílászáró csere, fűtési és használati melegvíz rendszer korszerűsítése.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-slate-50 p-6 rounded-lg text-sm text-slate-600 border border-slate-200 text-center max-w-4xl mx-auto">
+                <i class="fa-solid fa-circle-info text-brand-accent mr-2"></i>
+                Mindkét program akár <strong>3 millió forint vissza nem térítendő támogatást</strong> kínál. A feltételek (pl. önerő mértéke) eltérőek, át kell gondolni, melyik illik céljaihoz. Kérje szakértőnk segítségét a megfelelő gépészeti megoldás kiválasztásához!
+            </div>
+        </div>
+    </section>
+
+    <!-- Kapcsolat & Footer -->
+    <section id="kapcsolat" class="bg-brand-dark text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Info -->
+                <div>
+                    <h2 class="text-3xl font-heading font-bold mb-6">Kérjen árajánlatot még ma!</h2>
+                    <p class="text-slate-300 mb-8">Amennyiben cégünk felkeltette érdeklődését, vegye fel velünk a kapcsolatot. Az árajánlat készítés és a konzultáció <strong>díjmentes</strong>!</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center group">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-brand-accent text-xl mr-4 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400">Hívjon minket</p>
+                                <a href="tel:+36205727260" class="text-xl font-bold hover:text-brand-accent transition-colors">+36 (20) 572-7260</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center group">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-brand-accent text-xl mr-4 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400">Írjon e-mailt</p>
+                                <a href="mailto:info@gravina.hu" class="text-xl font-bold hover:text-brand-accent transition-colors">info@gravina.hu</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center group">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-brand-accent text-xl mr-4 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400">Címünk</p>
+                                <p class="text-lg font-medium">3527 Miskolc, Vásártéri utca 7.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form illusztráció / Card -->
+                <div class="bg-brand-light p-8 rounded-xl border border-white/10">
+                    <h3 class="text-xl font-heading font-bold mb-4">Gyors kapcsolatfelvétel</h3>
+                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Ez egy demonstrációs űrlap. Éles környezetben itt küldené el az üzenetet a rendszer.');">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Név</label>
+                            <input type="text" class="w-full bg-brand-dark border border-white/20 rounded-md px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors" placeholder="Az Ön neve">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-1">Telefonszám</label>
+                                <input type="tel" class="w-full bg-brand-dark border border-white/20 rounded-md px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors" placeholder="+36...">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-1">E-mail cím</label>
+                                <input type="email" class="w-full bg-brand-dark border border-white/20 rounded-md px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors" placeholder="pelda@email.hu">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Üzenet, ajánlatkérés tárgya</label>
+                            <textarea rows="4" class="w-full bg-brand-dark border border-white/20 rounded-md px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors" placeholder="Miben segíthetünk?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-bold py-3 px-4 rounded-md transition-colors mt-2">
+                            Üzenet elküldése
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Copyright Bottom -->
+        <div class="border-t border-white/10 py-6">
+            <div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">
+                <p>GRAVINA Gépészeti Szerelő Kft. Miskolc &copy; 2003 - 2026. Minden jog fenntartva.</p>
+                <p class="mt-1 text-xs opacity-50">Készítette: Invios Vizuális Brand-Modernizáció</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar blur on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-lg');
+                nav.classList.replace('bg-brand-dark/95', 'bg-brand-dark/100');
+            } else {
+                nav.classList.remove('shadow-lg');
+                nav.classList.replace('bg-brand-dark/100', 'bg-brand-dark/95');
             }
+        });
 
-            const vertexShader = createShader(gl.VERTEX_SHADER, vsSource);
-            const fragmentShader = createShader(gl.FRAGMENT_SHADER, fsSource);
-
-            // Link Program
-            const program = gl.createProgram();
-            gl.attachShader(program, vertexShader);
-            gl.attachShader(program, fragmentShader);
-            gl.linkProgram(program);
-            gl.useProgram(program);
-
-            // Fullscreen Quad Buffer
-            const positionBuffer = gl.createBuffer();
-            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
-            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-                -1.0, -1.0,  1.0, -1.0, -1.0,  1.0,
-                -1.0,  1.0,  1.0, -1.0,  1.0,  1.0
-            ]), gl.STATIC_DRAW);
-
-            const positionLocation = gl.getAttribLocation(program, "a_position");
-            gl.enableVertexAttribArray(positionLocation);
-            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
-
-            // Uniforms Locations
-            const resLocation = gl.getUniformLocation(program, "u_resolution");
-            const timeLocation = gl.getUniformLocation(program, "u_time");
-            const mouseLocation = gl.getUniformLocation(program, "u_mouse");
-
-            // Mouse tracking for WebGL
-            let mouseX = 0.5;
-            let mouseY = 0.5;
-            let targetMouseX = 0.5;
-            let targetMouseY = 0.5;
-
-            window.addEventListener('mousemove', (e) => {
-                targetMouseX = e.clientX / window.innerWidth;
-                targetMouseY = 1.0 - (e.clientY / window.innerHeight); // Invert Y for WebGL
+        // Tab System for Detailed Services
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block', 'fade-in');
+            });
+            
+            // Reset all buttons style
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-white', 'text-brand-dark', 'border-slate-200', 'shadow-sm');
+                el.classList.add('text-slate-600', 'border-transparent');
             });
 
-            // Resize handling
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-                gl.viewport(0, 0, canvas.width, canvas.height);
-                gl.uniform2f(resLocation, canvas.width, canvas.height);
-            }
-            window.addEventListener('resize', resize);
-            resize();
+            // Show selected content
+            const targetContent = document.getElementById(tabId);
+            targetContent.classList.remove('hidden');
+            targetContent.classList.add('block', 'fade-in');
 
-            // Render Loop
-            let startTime = Date.now();
-            function renderWebGL() {
-                const currentTime = (Date.now() - startTime) / 1000.0;
-                
-                // Interpolate mouse for smooth shader interaction
-                mouseX += (targetMouseX - mouseX) * 0.05;
-                mouseY += (targetMouseY - mouseY) * 0.05;
-
-                gl.uniform1f(timeLocation, currentTime);
-                gl.uniform2f(mouseLocation, mouseX, mouseY);
-
-                gl.drawArrays(gl.TRIANGLES, 0, 6);
-                requestAnimationFrame(renderWebGL);
-            }
-            renderWebGL();
-        } else {
-            console.warn("WebGL not supported, falling back to CSS background.");
+            // Highlight selected button
+            const activeBtn = document.querySelector(`button[data-target="${tabId}"]`);
+            activeBtn.classList.remove('text-slate-600', 'border-transparent');
+            activeBtn.classList.add('bg-white', 'text-brand-dark', 'border-slate-200', 'shadow-sm');
         }
     </script>
 </body>
